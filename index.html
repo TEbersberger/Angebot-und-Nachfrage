@@ -47,18 +47,6 @@ svg text.ld{fill:var(--dem);font:700 15px Archivo}svg text.ls{fill:var(--sup);fo
 .br{fill:#b97838;stroke:#8a5525;stroke-width:1.5}.br.no{fill:light-dark(#f3e3cc,#4a3b2c);stroke:light-dark(#c9a57c,#8a6a48);stroke-dasharray:3 3}.cut{stroke:#f3d9ae;stroke-width:2;stroke-linecap:round;fill:none}.br.no+.cut{stroke:light-dark(#d9bf98,#6b543b)}
 .hd{fill:light-dark(#e2b997,#c99b78)}.bd{fill:var(--dem)}.bd.yes{fill:var(--ok)}.bd.out{fill:var(--bad)}.lg{stroke:light-dark(#3a4a56,#9aa5b1);stroke-width:4;stroke-linecap:round}
 .leg{font-size:14px;color:var(--mut);margin:-4px 0 10px;display:flex;flex-wrap:wrap;gap:4px 14px}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
-section#forschung.on{display:block;max-width:880px}
-.mis{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}.mis h3{margin:2px 0 8px;font-size:21px}.mis .k{font-size:14px;color:var(--acc);font-weight:700;margin:0}
-.mis ol{padding-left:22px;margin:10px 0}.mis li{margin:6px 0}.auf{background:var(--pan);border-radius:10px;padding:10px 14px;margin:10px 0}
-a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--acc);color:var(--acc);font-weight:600;text-decoration:none}
-.mis li{margin:14px 0}.mis li label{display:block;font-weight:600;margin-bottom:6px}.mh{margin:14px 0 4px}
-textarea,input[type=text]{width:100%;font:16px "Source Sans 3",system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-textarea{min-height:84px;resize:vertical}.mt td{padding:4px}.mt input{min-height:44px;text-align:right}.mt td:first-child input{text-align:left}
-.fin{margin-top:28px;border-radius:14px;padding:18px 20px;background:color-mix(in srgb,var(--acc) 10%,var(--bg));border:1px solid var(--acc)}.fin h3{margin:0 0 6px;font-size:22px}
-#imgs{margin-top:18px}.imh{background:var(--pan);border-radius:10px;padding:10px 14px}#imgbox img{display:block;width:100%;max-width:720px;margin:14px 0;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin:14px 0}
-.ask{margin-top:10px;padding:10px 14px;border:1px solid var(--bad);border-radius:10px;display:none}.ask.on{display:block}
-#copybox{display:none;margin-top:10px}#copybox.on{display:block}
 .ctl{margin-top:12px}.ctl label{font-weight:600;display:flex;justify-content:space-between;gap:12px}
 input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
 .out{font-size:18px;margin:6px 0 0}.out b{font-family:Archivo;white-space:nowrap}
@@ -91,7 +79,7 @@ details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:
 <p class="lead">Ein <b>Markt</b> ist der Ort, an dem Angebot und Nachfrage zusammentreffen. Am Beispiel des Brotmarkts einer Stadt sehen Sie, wie sich der Preis bildet. Bewegen Sie die Regler und beobachten Sie, was im Diagramm passiert.</p>
 </header>
 <nav aria-label="Kapitel">
-<a href="#nachfrage"><b>1</b> Nachfrage</a><a href="#angebot"><b>2</b> Angebot</a><a href="#gleichgewicht"><b>3</b> Gleichgewicht</a><a href="#verschiebung"><b>4</b> Verschiebungen</a><a href="#forschung"><b>5</b> Forschungsauftrag</a>
+<a href="#nachfrage"><b>1</b> Nachfrage</a><a href="#angebot"><b>2</b> Angebot</a><a href="#gleichgewicht"><b>3</b> Gleichgewicht</a><a href="#verschiebung"><b>4</b> Verschiebungen</a>
 </nav>
 <main>
 
@@ -103,15 +91,12 @@ details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:
 <div class="fig"><svg id="s1" role="img" aria-label="Nachfragekurve im Preis-Mengen-Diagramm"></svg></div>
 <div class="ctl"><label for="p1">Preis pro Brot <output id="o1"></output></label><input type="range" id="p1" min="0" max="10" step="0.1" value="2"></div>
 <p class="out" id="r1"></p>
-<p class="note-s">Vereinfachtes Modellbeispiel: 300 Haushalte, die sich alle wie Anna verhalten.</p>
+<p class="note-s">Vereinfachtes Modellbeispiel: Brotmarkt einer Stadt mit 300 Haushalten.</p>
 </div>
 <div class="x">
 <p><b>Nachfrager</b> sind alle, die ein Gut kaufen möchten – hier die Haushalte einer Stadt, die Brot kaufen. Wie viel sie kaufen, hängt von vielen Faktoren ab: vom Preis, vom Einkommen, vom Geschmack, von den Preisen anderer Güter und von den Erwartungen an die Zukunft.</p>
 <p>Um nur den Einfluss des Preises zu betrachten, nimmt man an, dass alle anderen Faktoren gleich bleiben. Diese Annahme heißt <b>ceteris paribus</b> („unter sonst gleichen Bedingungen“).</p>
 <div class="def"><b>Gesetz der Nachfrage:</b> Je höher der Preis eines Gutes, desto geringer die nachgefragte Menge – und umgekehrt. Die Nachfragekurve fällt deshalb von links oben nach rechts unten.</div>
-<h3>Von Anna zum ganzen Markt</h3>
-<p>Die Tabelle zeigt, wie viele Brote Anna pro Woche zu welchem Preis kaufen würde. Addiert man die Nachfrage aller Haushalte, erhält man die <b>Marktnachfrage</b>.</p>
-<div class="scroll"><table><thead><tr><th>Preis pro Brot</th><th>Anna</th><th>Markt (300 Haushalte)</th></tr></thead><tbody id="tb1"></tbody></table></div>
 <h3>Zwei besondere Punkte</h3>
 <p><b>Sättigungsmenge:</b> die Menge, die bei einem Preis von 0 € nachgefragt wird. Mehr kauft niemand, auch wenn das Brot nichts kostet (hier 1.200 Brote).</p>
 <p><b>Prohibitivpreis:</b> der Preis, bei dem die nachgefragte Menge auf null sinkt (hier 8 €).</p>
@@ -127,15 +112,12 @@ details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:
 <div class="fig"><svg id="s2" role="img" aria-label="Angebotskurve im Preis-Mengen-Diagramm"></svg></div>
 <div class="ctl"><label for="p2">Preis pro Brot <output id="o2"></output></label><input type="range" id="p2" min="0" max="10" step="0.1" value="2"></div>
 <p class="out" id="r2"></p>
-<p class="note-s">Vereinfachtes Modellbeispiel: 300 Anbieter, die sich alle wie Bäcker Peter verhalten.</p>
+<p class="note-s">Vereinfachtes Modellbeispiel: Brotmarkt einer Stadt mit 300 Bäckereien.</p>
 </div>
 <div class="x">
 <p><b>Anbieter</b> sind alle, die ein Gut verkaufen möchten – hier die Bäckereien. Wie viel sie anbieten, hängt vor allem vom Preis ab, aber auch von den Produktionskosten (z. B. Mehl, Energie, Löhne), vom technischen Fortschritt, von der Zahl der Anbieter und von ihren Erwartungen.</p>
 <div class="def"><b>Gesetz des Angebots:</b> Je höher der Preis eines Gutes, desto größer die angebotene Menge – und umgekehrt. Die Angebotskurve steigt deshalb von links unten nach rechts oben.</div>
 <p>Der Grund: Bei einem höheren Preis lohnt sich die Herstellung mehr. Die Bäckereien backen mehr, und auch Anbieter mit höheren Kosten können nun gewinnbringend verkaufen.</p>
-<h3>Von Peter zum ganzen Markt</h3>
-<p>Die Summe aller einzelnen Angebote ergibt das <b>Marktangebot</b>.</p>
-<div class="scroll"><table><thead><tr><th>Preis pro Brot</th><th>Peter</th><th>Markt (300 Anbieter)</th></tr></thead><tbody id="tb2"></tbody></table></div>
 <div class="quiz" data-q><p>Warum bieten Bäckereien bei einem höheren Preis mehr Brot an?</p><div class="row"><button data-ok="1">Weil sich die Herstellung dann mehr lohnt.</button><button>Weil die Kundinnen und Kunden mehr kaufen wollen.</button><button>Weil die Kosten für Mehl sinken.</button></div><p class="fb" aria-live="polite"></p></div>
 </div>
 </section>
@@ -160,10 +142,10 @@ details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:
 <p>Dieses Zusammenspiel nennt man <b>Markt-Preis-Mechanismus</b>.</p>
 <h3>Funktionen des Preises</h3>
 <ul class="fn">
-<li><b>Ausgleichsfunktion</b> (Markträumung): Der Preis bringt Angebot und Nachfrage zum Ausgleich.</li>
-<li><b>Signalfunktion</b> (Informationsfunktion): Die Höhe des Preises zeigt, wie knapp ein Gut ist und wie stark es gewünscht wird.</li>
-<li><b>Lenkungsfunktion</b> (Allokationsfunktion): Produktionsfaktoren werden dorthin gelenkt, wo Güter am stärksten nachgefragt werden.</li>
-<li><b>Ausschaltungsfunktion</b> (Auslese-, Selektionsfunktion): Anbieter, die zu diesem Preis nicht kostendeckend anbieten können, und Nachfrager, die ihn nicht zahlen können oder wollen, scheiden aus dem Markt aus.</li>
+<li><b>Ausgleichsfunktion:</b> Der Preis gleicht Angebot und Nachfrage aus.</li>
+<li><b>Signalfunktion:</b> Der Preis zeigt, wie knapp ein Gut ist.</li>
+<li><b>Lenkungsfunktion:</b> Produktionsfaktoren fließen dorthin, wo die Nachfrage am größten ist.</li>
+<li><b>Ausschaltungsfunktion:</b> Wer zu diesem Preis nicht kostendeckend anbieten oder nicht zahlen kann, scheidet aus dem Markt aus.</li>
 </ul>
 <div class="quiz" data-q><p>Der Brotpreis liegt bei 6 €. Was entsteht?</p><div class="row"><button data-ok="1">Ein Angebotsüberhang</button><button>Ein Nachfrageüberhang</button><button>Ein Marktgleichgewicht</button></div><p class="fb" aria-live="polite"></p></div>
 </div>
@@ -194,23 +176,6 @@ details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:
 </div>
 </section>
 
-<section id="forschung">
-<h2>5 · Forschungsauftrag</h2>
-<p>Untersuchen Sie den Brotmarkt mithilfe der Kapitel 1 bis 4 und beantworten Sie die Fragen direkt hier.</p>
-<p class="note-s">Ihre Eingaben werden automatisch nur in diesem Browser auf diesem Gerät gespeichert. Sichern Sie sie am Ende über „Antworten kopieren“ oder „Antworten herunterladen“.</p>
-<div class="mis" data-a="1" data-t="Die Nachfrager"><p class="k">Auftrag 1</p><h3>Die Nachfrager</h3><p class="auf"><b>Auftrag:</b> Untersuchen Sie die Nachfrage bei mindestens drei unterschiedlichen Brotpreisen.</p><div class="row"><a class="go" href="#nachfrage">Zu Kapitel 1</a></div><ol><li><label for="a1-q0">Wie verändert sich die nachgefragte Menge, wenn der Preis steigt?</label><textarea id="a1-q0" data-k="a1-q0" rows="3"></textarea></li><li><label for="a1-q1">Beschreiben Sie den Verlauf der Nachfragekurve.</label><textarea id="a1-q1" data-k="a1-q1" rows="3"></textarea></li><li><label for="a1-q2">Bestimmen Sie die Sättigungsmenge und den Prohibitivpreis.</label><textarea id="a1-q2" data-k="a1-q2" rows="3"></textarea></li></ol><details><summary>Lernhinweis</summary><p>Vergleichen Sie die Mengen bei einem niedrigen und einem hohen Preis. Alle anderen Einflussfaktoren bleiben zunächst gleich (ceteris paribus). Sättigungsmenge: Nachfrage bei 0 €. Prohibitivpreis: Preis, ab dem nichts mehr nachgefragt wird.</p></details></div>
-<div class="mis" data-a="2" data-t="Die Anbieter"><p class="k">Auftrag 2</p><h3>Die Anbieter</h3><p class="auf"><b>Auftrag:</b> Untersuchen Sie das Angebot bei mindestens drei unterschiedlichen Brotpreisen.</p><div class="row"><a class="go" href="#angebot">Zu Kapitel 2</a></div><ol><li><label for="a2-q0">Wie verändert sich die angebotene Menge, wenn der Preis steigt? Begründen Sie.</label><textarea id="a2-q0" data-k="a2-q0" rows="3"></textarea></li><li><label for="a2-q1">Beschreiben Sie den Verlauf der Angebotskurve.</label><textarea id="a2-q1" data-k="a2-q1" rows="3"></textarea></li></ol><details><summary>Lernhinweis</summary><p>Überlegen Sie, wie sich höhere Brotpreise oder steigende Mehlkosten darauf auswirken, wie viele Brote die Bäckereien anbieten wollen.</p></details></div>
-<div class="mis" data-a="3" data-t="Der freie Markt"><p class="k">Auftrag 3</p><h3>Der freie Markt</h3><p class="auf"><b>Auftrag:</b> Testen Sie einen niedrigen und einen hohen Preis und vergleichen Sie jeweils die angebotene und die nachgefragte Menge. Lassen Sie anschließend den Markt reagieren und bestimmen Sie den Gleichgewichtspreis.</p><div class="row"><a class="go" href="#gleichgewicht">Zu Kapitel 3</a></div><ol><li><label for="a3-q0">Was passiert bei einem Preis oberhalb des Gleichgewichtspreises? Wie reagieren die Anbieter?</label><textarea id="a3-q0" data-k="a3-q0" rows="3"></textarea></li><li><label for="a3-q1">Was passiert bei einem Preis unterhalb des Gleichgewichtspreises? Wie reagieren die Nachfrager?</label><textarea id="a3-q1" data-k="a3-q1" rows="3"></textarea></li><li><label for="a3-q2">Nennen Sie Gleichgewichtspreis und Gleichgewichtsmenge und erklären Sie, warum der Markt dort im Gleichgewicht ist.</label><textarea id="a3-q2" data-k="a3-q2" rows="3"></textarea></li></ol><details><summary>Lernhinweis</summary><p>Vergleichen Sie angebotene und nachgefragte Menge. Im Schnittpunkt beider Kurven stimmen sie überein.</p></details></div>
-<div class="mis" data-a="4" data-t="Funktionen des Preises"><p class="k">Auftrag 4</p><h3>Funktionen des Preises</h3><p class="auf"><b>Auftrag:</b> Testen Sie die Preise 2 €, 4 € und 6 € und untersuchen Sie daran die vier Funktionen des Preises.</p><div class="row"><a class="go" href="#gleichgewicht">Zu Kapitel 3</a></div><ol><li><label for="a4-q0">Ausgleichsfunktion: Bei welchem Preis ist der Markt geräumt?</label><textarea id="a4-q0" data-k="a4-q0" rows="3"></textarea></li><li><label for="a4-q1">Signalfunktion: Was signalisiert ein Nachfrageüberhang?</label><textarea id="a4-q1" data-k="a4-q1" rows="3"></textarea></li><li><label for="a4-q2">Lenkungsfunktion: Warum könnten Bäckereien ihre Produktion ausweiten?</label><textarea id="a4-q2" data-k="a4-q2" rows="3"></textarea></li><li><label for="a4-q3">Ausschaltungsfunktion: Wer kann bei hohen Preisen nicht mehr kaufen, und wer kann bei niedrigen Preisen nicht mehr kostendeckend anbieten?</label><textarea id="a4-q3" data-k="a4-q3" rows="3"></textarea></li></ol><details><summary>Lernhinweis</summary><p>Ausgleich: Markträumung. Signal: Knappheit. Lenkung: Einsatz der Produktionsfaktoren. Ausschaltung: fehlende Zahlungsbereitschaft oder fehlende Kostendeckung.</p></details></div>
-<div class="mis" data-a="5" data-t="Kurvenverschiebungen"><p class="k">Auftrag 5</p><h3>Kurvenverschiebungen</h3><p class="auf"><b>Auftrag:</b> Testen Sie mindestens eine Änderung auf jeder Marktseite. Vergleichen Sie jeweils das alte und das neue Gleichgewicht.</p><div class="row"><a class="go" href="#verschiebung">Zu Kapitel 4</a></div><ol><li><label for="a5-q0">Was unterscheidet eine Bewegung auf der Kurve von einer Verschiebung der Kurve?</label><textarea id="a5-q0" data-k="a5-q0" rows="3"></textarea></li><li><label for="a5-q1">Wie wirken höhere Mehlkosten auf das Angebot, den Preis und die Gleichgewichtsmenge?</label><textarea id="a5-q1" data-k="a5-q1" rows="3"></textarea></li><li><label for="a5-q2">Wie wirkt ein höherer Preis für Brötchen auf die Nachfrage nach Brot?</label><textarea id="a5-q2" data-k="a5-q2" rows="3"></textarea></li></ol><details><summary>Lernhinweis</summary><p>Andere Einflussfaktoren als der Preis verschieben die gesamte Kurve. Brötchen sind ein Substitutionsgut, Butter ist ein Komplementärgut.</p></details></div>
-<div class="fin"><h3>Ihr Lernprotokoll</h3><p>Zum Abschluss können Sie alles als PDF herunterladen: zu jedem Auftrag die wichtigsten Informationen, eine kleine Grafik sowie die Fragen mit Ihren Antworten.</p>
-<div class="row"><button id="dl" hidden>Lernprotokoll als PDF herunterladen</button><button id="im" class="ghost">Lernprotokoll als Bild anzeigen</button><a id="nw" class="go" href="#" target="_blank" rel="noopener" hidden>In neuem Fenster öffnen</a><button id="cp" class="ghost">Antworten kopieren</button><button id="del" class="ghost">Alle Eingaben löschen</button></div>
-<p class="note-s" id="dlhint" hidden>Der PDF-Download ist in dieser Ansicht nicht möglich. Öffnen Sie die Seite in einem neuen Fenster oder lassen Sie sich das Lernprotokoll als Bild anzeigen und speichern Sie die Bilder.</p></div>
-<div id="imgs" hidden><p class="imh"><b>So speichern Sie die Bilder:</b> Auf dem iPad oder Smartphone das Bild lange antippen und „Zu Fotos hinzufügen“ bzw. „Bild sichern“ wählen. Am Computer: Rechtsklick und „Bild speichern unter …“.</p><div id="imgbox"></div></div>
-<p class="fb" id="cpm" aria-live="polite"></p>
-<textarea id="copybox" readonly aria-label="Antworten zum Kopieren"></textarea>
-<div class="ask" id="ask"><p>Wirklich alle Eingaben auf diesem Gerät löschen?</p><div class="row"><button id="yes">Ja, löschen</button><button id="no" class="ghost">Abbrechen</button></div></div>
-</section>
 </main>
 
 <script>
@@ -237,8 +202,6 @@ function sl(f,t,old,lab){const P0=Math.max(0,-t/150),Q0=150*P0+t;let P1=Y,Q1=150
 return `<line class="cs${old?' old':''}" x1="${f.x(Q0)}" y1="${f.y(P0)}" x2="${f.x(Q1)}" y2="${f.y(P1)}"/>`+(lab?`<text class="ls" x="${f.x(Q1)-(P1>9.3?14:8)}" y="${f.y(P1)+(P1>9.3?5:-10)}" text-anchor="end">${lab}</text>`:'')}
 const guide=(f,q,p,cls='pt')=>`<line class="gd" x1="${f.m.l}" x2="${f.x(q)}" y1="${f.y(p)}" y2="${f.y(p)}"/><line class="gd" x1="${f.x(q)}" x2="${f.x(q)}" y1="${f.y(p)}" y2="${f.y(0)}"/><circle class="${cls}" cx="${f.x(q)}" cy="${f.y(p)}" r="7"/>`;
 
-const tbl=(id,fn)=>{$(id).innerHTML=[0,2,4,6,8].map(p=>`<tr><td>${eur(p)}</td><td>${fn(p)/300} Brote</td><td>${num(fn(p))} Brote</td></tr>`).join('')};
-tbl('#tb1',p=>qd(p));tbl('#tb2',p=>qs(p));
 
 const s1=$('#s1'),s2=$('#s2'),s3=$('#s3'),s4=$('#s4'),p1=$('#p1'),p2=$('#p2'),p3=$('#p3');
 const m1=$('#m1'),m2=$('#m2'),m3=$('#m3');
@@ -298,100 +261,7 @@ const ro=new ResizeObserver(es=>{for(const e of es){const id=e.target.closest('s
 $$('[data-q]').forEach(qz=>{qz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qz.querySelectorAll('button').forEach(x=>x.classList.remove('r','w'));const ok=b.dataset.ok==='1';b.classList.add(ok?'r':'w');qz.querySelector('.fb').textContent=ok?'Richtig.':'Noch nicht – lesen Sie den Abschnitt oben noch einmal und probieren Sie es im Diagramm aus.'})});
 
 
-store.ans=store.ans||{};
-const fields=$$('#forschung [data-k]');
-let tm=0;
-fields.forEach(el=>{el.value=store.ans[el.dataset.k]||'';el.addEventListener('input',()=>{store.ans[el.dataset.k]=el.value;clearTimeout(tm);tm=setTimeout(()=>{if(!save())$('#cpm').textContent='Speichern im Browser ist hier nicht möglich. Bitte am Ende „Antworten kopieren“ nutzen.'},400)})});
-function exportText(){const v=k=>(store.ans[k]||'').trim();let out=`Forschungsauftrag Angebot und Nachfrage\n${new Date().toLocaleDateString('de-DE')}\n`;
-$$('#forschung .mis').forEach(m=>{out+=`\n\nAuftrag ${m.dataset.a}: ${m.dataset.t}\n`;
-m.querySelectorAll('ol li').forEach((li,j)=>{out+=`\n${j+1}. ${li.querySelector('label').textContent}\n${li.querySelector('textarea').value.trim()||'– keine Antwort –'}\n`})});return out}
-let framed=true;try{framed=window.self!==window.top}catch(e){framed=true}
-$('#cp').addEventListener('click',async()=>{const txt=exportText(),box=$('#copybox');try{await navigator.clipboard.writeText(txt);box.classList.remove('on');$('#cpm').textContent='Kopiert. Sie können die Antworten jetzt z. B. in ByCS einfügen.'}catch(e){box.value=txt;box.classList.add('on');box.focus();box.select();$('#cpm').textContent='Automatisches Kopieren ist hier nicht möglich. Der Text ist markiert, bitte manuell kopieren.'}});
-
-const KEY={1:['Gesetz der Nachfrage: Je höher der Preis, desto geringer die nachgefragte Menge (ceteris paribus).','Die Nachfragekurve fällt von links oben nach rechts unten.','Sättigungsmenge = nachgefragte Menge bei 0 € (hier 1.200 Brote). Prohibitivpreis = Preis, ab dem niemand mehr kauft (hier 8 €).'],
-2:['Gesetz des Angebots: Je höher der Preis, desto größer die angebotene Menge.','Grund: Bei einem höheren Preis lohnt sich die Herstellung mehr.','Die Angebotskurve steigt von links unten nach rechts oben.'],
-3:['Gleichgewichtspreis: Angebotene und nachgefragte Menge sind gleich (hier 4 € und 600 Brote). Der Markt ist geräumt.','Preis über dem Gleichgewicht: Angebotsüberhang, der Preis sinkt.','Preis unter dem Gleichgewicht: Nachfrageüberhang, der Preis steigt.'],
-4:['Ausgleichsfunktion: Der Preis bringt Angebot und Nachfrage zum Ausgleich und räumt den Markt.','Signalfunktion: Die Höhe des Preises zeigt, wie knapp ein Gut ist. Lenkungsfunktion: Produktionsfaktoren fließen dorthin, wo die Nachfrage am größten ist.','Ausschaltungsfunktion: Wer nicht kostendeckend anbieten oder den Preis nicht zahlen kann, scheidet aus dem Markt aus.'],
-5:['Ändert sich nur der Preis des Gutes, bewegt man sich auf der Kurve.','Ändert sich ein anderer Faktor (z. B. Einkommen, Kosten), verschiebt sich die ganze Kurve: nach rechts = mehr, nach links = weniger.','Nach jeder Verschiebung bildet sich ein neues Gleichgewicht.']};
-const KIND={1:'n',2:'a',3:'g',4:'f',5:'v'};
-const PW=595.28,PH=841.89,M=50,CW=PW-2*M;
-const TEAL=[.04,.36,.39],DEM=[.12,.37,.75],SUP=[.76,.25,.05],INK=[.08,.1,.12],MUT=[.4,.44,.48];
-function layout(B){
-const cw=c=>"il.,:;|!'j".includes(c)?.25:'tfr()-[]/'.includes(c)?.33:c===' '?.28:'mwMW'.includes(c)?.85:/[A-ZÄÖÜ]/.test(c)?.68:/[0-9€]/.test(c)?.56:.53;
-const tw=(t,z,b)=>[...t].reduce((x,c)=>x+cw(c),0)*z*(b?1.06:1);
-const wrap=(t,z,max,b)=>{const out=[];for(const para of String(t).split('\n')){let line='';for(const w of para.split(/\s+/).filter(Boolean)){const tt=line?line+' '+w:w;if(tw(tt,z,b)>max&&line){out.push(line);line=w}else line=tt}out.push(line)}return out};
-let y=0;
-const newPage=()=>{B.newPage();y=M};
-const ensure=h=>{if(y+h>PH-M-24)newPage()};
-const text=B.text,rect=B.rect,line=B.line,circ=B.circ;
-const para=(x,t,z,max,b,clr,lead=1.38)=>{for(const l of wrap(t,z,max,b)){ensure(z*lead);text(x,y,l,z,b,clr);y+=z*lead}};
-function mini(x,top,w,h,kind){rect(x,top,w,h,[1,1,1],[.85,.87,.9]);
-const x0=x+30,y0=top+h-22,pw=w-42,ph=h-36,qx=q=>x0+q/1500*pw,py=p=>y0-p/10*ph;
-for(const p of [2,4,6,8,10]){line(x0,py(p),x0+pw,py(p),.4,[.88,.9,.92]);text(x0-20,py(p)-4,p+' €',6.5,0,MUT)}
-line(x0,y0,x0+pw,y0,.9,INK);line(x0,y0,x0,py(10.3),.9,INK);text(x+4,top+4,'Preis',6.5,0,MUT);text(x0+pw-22,y0+12,'Menge',6.5,0,MUT);
-const D=(s,clr,d)=>{const P0=Math.min(10,(1200+s)/150);line(qx(1200+s-150*P0),py(P0),qx(1200+s),py(0),1.8,clr,d)},S=(clr,d)=>line(qx(0),py(0),qx(1500),py(10),1.8,clr,d);
-if(kind==='n'){D(0,DEM);text(qx(600)+5,py(4)-6,'N',8,1,DEM);circ(qx(0),py(8),2.4,INK);circ(qx(1200),py(0),2.4,INK);text(qx(0)+8,py(8)-10,'Prohibitivpreis 8 €',6.5,0,MUT);text(qx(1200)-34,y0+2,'Sättigungsmenge',6.5,0,MUT)}
-if(kind==='a'){S(SUP);text(qx(1500)-12,py(10)+2,'A',8,1,SUP);text(qx(300),py(7.5),'Preis steigt  ->',7,0,MUT);text(qx(300),py(6.4),'Menge steigt',7,0,MUT)}
-if(kind==='g'||kind==='f'||kind==='v'){S(SUP);text(qx(1500)-12,py(10)+2,'A',8,1,SUP)}
-if(kind==='g'){D(0,DEM);text(qx(1130),py(.67)-8,'N',8,1,DEM);line(x0,py(4),qx(600),py(4),.7,INK,'2 2');line(qx(600),py(4),qx(600),y0,.7,INK,'2 2');circ(qx(600),py(4),3,[1,.8,.2],INK);text(qx(600)+6,py(4)-12,'Gleichgewicht',6.5,1,INK);text(qx(600)-8,y0+2,'600',6.5,0,MUT)}
-if(kind==='f'){D(0,DEM);text(qx(1130),py(.67)-8,'N',8,1,DEM);line(qx(300),py(6),qx(900),py(6),5,[.95,.75,.62]);line(qx(300),py(2),qx(900),py(2),5,[.72,.8,.95]);line(x0,py(4),qx(600),py(4),.7,INK,'2 2');circ(qx(600),py(4),3,[1,.8,.2],INK);
-text(qx(950),py(6)-4,'Angebotsüberhang',6.5,0,SUP);text(qx(950),py(2)-4,'Nachfrageüberhang',6.5,0,DEM);text(qx(650),py(4)-4,'geräumt',6.5,0,INK)}
-if(kind==='v'){D(0,[.62,.72,.88],'3 2');D(300,DEM);text(qx(1200)+3,y0-9,'N',8,1,[.55,.65,.85]);text(qx(1500)-12,y0-22,'N1',8,1,DEM);line(qx(900)+4,py(2),qx(1200)-6,py(2),1,DEM);line(qx(1200)-6,py(2),qx(1200)-11,py(2)-3,1,DEM);line(qx(1200)-6,py(2),qx(1200)-11,py(2)+3,1,DEM);circ(qx(600),py(4),2.6,[1,1,1],INK);circ(qx(750),py(5),3,[1,.8,.2],INK);text(qx(860),py(5)+3,'neues Gleichgewicht',6.5,1,INK)}}
-const v=k=>(store.ans[k]||'').trim();
-newPage();
-rect(0,0,PW,92,TEAL);text(M,26,'Lernprotokoll: Angebot und Nachfrage',21,1,[1,1,1]);text(M,58,'Markt und Preis · Forschungsauftrag zum Brotmarkt',10.5,0,[.85,.95,.95]);
-y=112;text(M,y,'Datum: '+new Date().toLocaleDateString('de-DE'),11,1);y+=22;
-para(M,'Modellbeispiel: vereinfachter Brotmarkt mit 300 Haushalten und 300 Anbietern (Gleichgewicht bei 4 € und 600 Broten pro Woche).',8.5,CW,0,MUT);y+=10;
-$$('#forschung .mis').forEach(m=>{const i=+m.dataset.a,facts=KEY[i];
-ensure(230);line(M,y,M+CW,y,.6,[.85,.87,.9]);y+=10;text(M,y,'Auftrag '+i,9,1,TEAL);y+=13;text(M,y,m.dataset.t,15,1);y+=24;
-const fw=CW-200,lines=facts.map(t=>wrap(t,9.3,fw-30,0));const fh=24+lines.reduce((a,l)=>a+l.length*12.8+4,0);const bh=Math.max(140,fh+8);
-rect(M,y,fw-10,bh,[.94,.96,.96]);rect(M,y,3,bh,TEAL);text(M+14,y+9,'Das Wichtigste',9.5,1,TEAL);let yy=y+26;
-lines.forEach(ls=>{text(M+14,yy,'•',9.3,1,TEAL);ls.forEach(l=>{text(M+24,yy,l,9.3,0);yy+=12.8});yy+=4});
-mini(M+fw,y,200,140,KIND[i]);y+=bh+14;
-ensure(20);text(M,y,'Fragen und Antworten',10.5,1);y+=18;
-m.querySelectorAll('ol li').forEach((li,j)=>{const q=li.querySelector('label').textContent,an=li.querySelector('textarea').value.trim();
-ensure(36);para(M,(j+1)+'. '+q,9.8,CW,1,INK);y+=2;if(an)para(M+14,an,9.8,CW-14,0,INK);else para(M+14,'– keine Antwort –',9.8,CW-14,0,MUT);y+=8});y+=10});
-const N=B.count();for(let k=0;k<N;k++){B.setPage(k);text(M,PH-M+8,'Lernprotokoll Angebot und Nachfrage',7.5,0,MUT);text(PW-M-60,PH-M+8,`Seite ${k+1} von ${N}`,7.5,0,MUT)}
-}
-function pdfBackend(){const pages=[];let cur=-1;const n2=v=>(+v).toFixed(2),Y=v=>n2(PH-v),col=(r,g,b,st)=>`${r} ${g} ${b} ${st?'RG':'rg'} `;
-const MAP={'€':'\x80','–':'\x96','—':'\x97','„':'\x84','“':'\x93','”':'\x94','‘':'\x91','’':'\x92','…':'\x85','•':'\x95'};
-const enc=t=>[...t].map(c=>MAP[c]!==undefined?MAP[c]:c==='→'?'->':c.charCodeAt(0)<256?c:'?').join('');
-const esc=t=>enc(t).replace(/[\\()]/g,m=>'\\'+m);
-const add=t=>{pages[cur]+=t};
-return{newPage(){pages.push('');cur=pages.length-1},setPage(k){cur=k},count(){return pages.length},
-text(x,top,t,z,b,clr=INK){add(`BT /F${b?2:1} ${z} Tf ${col(...clr)}${n2(x)} ${Y(top+z*.8)} Td (${esc(t)}) Tj ET\n`)},
-rect(x,top,w,h,fill,stroke){add((fill?col(...fill):'')+(stroke?col(...stroke,1)+'0.8 w ':'')+`${n2(x)} ${Y(top+h)} ${n2(w)} ${n2(h)} re ${fill&&stroke?'B':fill?'f':'S'}\n`)},
-line(x1,y1,x2,y2,w,clr,dash){add(`${col(...clr,1)}${w} w ${dash?'['+dash+'] 0 d ':''}1 J ${n2(x1)} ${Y(y1)} m ${n2(x2)} ${Y(y2)} l S [] 0 d\n`)},
-circ(cx,cy,r,fill,stroke){const k=.5523*r,X=cx,Yc=PH-cy;add((fill?col(...fill):'')+(stroke?col(...stroke,1)+'1.2 w ':'')+`${n2(X+r)} ${n2(Yc)} m ${n2(X+r)} ${n2(Yc+k)} ${n2(X+k)} ${n2(Yc+r)} ${n2(X)} ${n2(Yc+r)} c ${n2(X-k)} ${n2(Yc+r)} ${n2(X-r)} ${n2(Yc+k)} ${n2(X-r)} ${n2(Yc)} c ${n2(X-r)} ${n2(Yc-k)} ${n2(X-k)} ${n2(Yc-r)} ${n2(X)} ${n2(Yc-r)} c ${n2(X+k)} ${n2(Yc-r)} ${n2(X+r)} ${n2(Yc-k)} ${n2(X+r)} ${n2(Yc)} c ${fill&&stroke?'B':fill?'f':'S'}\n`)},
-bytes(){const N=pages.length;let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const offs=[];const obj=(n,bd)=>{offs[n]=out.length;out+=`${n} 0 obj\n${bd}\nendobj\n`};
-const kids=pages.map((_,k)=>`${5+2*k} 0 R`).join(' ');
-obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Kids [${kids}] /Count ${N} >>`);
-obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-pages.forEach((p,k)=>{obj(5+2*k,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6+2*k} 0 R >>`);obj(6+2*k,`<< /Length ${p.length} >>\nstream\n${p}\nendstream`)});
-const xref=out.length,total=5+2*N;out+=`xref\n0 ${total}\n0000000000 65535 f \n`;for(let n=1;n<total;n++)out+=String(offs[n]).padStart(10,'0')+' 00000 n \n';
-out+=`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
-const by=new Uint8Array(out.length);for(let k=0;k<out.length;k++)by[k]=out.charCodeAt(k)&255;return by}}}
-function canvasBackend(sc){const cs=[];let ctx;const rgb=c=>`rgb(${c.map(v=>Math.round(v*255)).join(',')})`;
-return{newPage(){const c=document.createElement('canvas');c.width=Math.round(PW*sc);c.height=Math.round(PH*sc);ctx=c.getContext('2d');ctx.scale(sc,sc);ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);cs.push(c)},setPage(k){ctx=cs[k].getContext('2d')},count(){return cs.length},
-text(x,top,t,z,b,clr=INK){ctx.font=`${b?'bold ':''}${z}px Helvetica, Arial, sans-serif`;ctx.fillStyle=rgb(clr);ctx.textBaseline='alphabetic';ctx.fillText(t,x,top+z*.8)},
-rect(x,top,w,h,fill,stroke){if(fill){ctx.fillStyle=rgb(fill);ctx.fillRect(x,top,w,h)}if(stroke){ctx.strokeStyle=rgb(stroke);ctx.lineWidth=.8;ctx.strokeRect(x,top,w,h)}},
-line(x1,y1,x2,y2,w,clr,dash){ctx.beginPath();ctx.setLineDash(dash?dash.split(' ').map(Number):[]);ctx.lineWidth=w;ctx.lineCap='round';ctx.strokeStyle=rgb(clr);ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])},
-circ(cx,cy,r,fill,stroke){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);if(fill){ctx.fillStyle=rgb(fill);ctx.fill()}if(stroke){ctx.lineWidth=1.2;ctx.strokeStyle=rgb(stroke);ctx.stroke()}},
-canvases(){return cs}}}
-function makePDF(){const B=pdfBackend();layout(B);return B.bytes()}
-function makeImages(){const B=canvasBackend(2);layout(B);return B.canvases().map(c=>c.toDataURL('image/png'))}
-let dlcap=null;
-if(!framed)$('#dl').hidden=false;
-else{(async()=>{try{if(typeof claude!=='undefined'&&claude.use)dlcap=await claude.use('downloads')}catch(e){dlcap=null}if(dlcap)$('#dl').hidden=false;else{$('#dlhint').hidden=false;if(/^(https?|file):/.test(location.protocol)){$('#nw').href=location.href.split('#')[0]+'#forschung';$('#nw').hidden=false}}})()}
-$('#im').addEventListener('click',()=>{try{const box=$('#imgbox');box.textContent='';makeImages().forEach((u,k)=>{const im=new Image();im.src=u;im.alt='Lernprotokoll Seite '+(k+1);box.append(im)});$('#imgs').hidden=false;$('#imgs').scrollIntoView({behavior:'smooth'})}catch(e){$('#cpm').textContent='Die Bilder konnten nicht erstellt werden. Bitte „Antworten kopieren“ nutzen.'}});
-$('#dl').addEventListener('click',()=>{const fn=`Lernprotokoll_Angebot_Nachfrage_${new Date().toLocaleDateString('de-DE').replace(/\./g,'-')}.pdf`;let bytes;
-try{bytes=makePDF()}catch(e){$('#cpm').textContent='Das PDF konnte nicht erstellt werden. Bitte „Antworten kopieren“ nutzen.';return}
-if(dlcap){dlcap.save({filename:fn,data:bytes}).then(()=>{$('#cpm').textContent='Das Lernprotokoll wurde gespeichert.'}).catch(e=>{const code=e&&e.code;$('#cpm').textContent=code==='declined'?'Der Download wurde abgebrochen. Sie können es erneut versuchen.':code==='rate_limited'?'Bitte einen Moment warten und dann erneut versuchen.':'Der Download ist hier nicht möglich. Bitte „Antworten kopieren“ nutzen.';if(code&&!['declined','rate_limited'].includes(code)){$('#dl').hidden=true;$('#dlhint').hidden=false}});return}
-try{const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);$('#cpm').textContent='Das Lernprotokoll wurde als PDF heruntergeladen.'}catch(e){$('#cpm').textContent='Der Download ist hier nicht möglich. Bitte „Antworten kopieren“ nutzen.'}});
-$('#del').addEventListener('click',()=>$('#ask').classList.add('on'));
-$('#no').addEventListener('click',()=>$('#ask').classList.remove('on'));
-$('#yes').addEventListener('click',()=>{store.ans={};save();fields.forEach(el=>el.value='');$('#ask').classList.remove('on');$('#copybox').classList.remove('on');$('#cpm').textContent='Alle Eingaben wurden gelöscht.'});
-const TABS=['nachfrage','angebot','gleichgewicht','verschiebung','forschung'];
+const TABS=['nachfrage','angebot','gleichgewicht','verschiebung'];
 function show(id){if(!TABS.includes(id))id=TABS.includes(store.tab)?store.tab:'nachfrage';
 $$('main>section').forEach(s=>s.classList.toggle('on',s.id===id));
 $$('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
