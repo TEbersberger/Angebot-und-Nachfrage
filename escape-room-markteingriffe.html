@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape Room: Altbau, 3. Stock</title>
+<style>
+:root{--night:#1d2a3d;--wall:#5d6f78;--paper:#fff;--pan:#f1f4f5;--ink:#15191e;--mut:#56606b;--line:#cfd6db;--dem:#1f5fbf;--sup:#c2410c;--acc:#0b5d63;--lamp:#ffc96b;--ok:#1d7a3a;--bad:#b3261e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--night);color:#eef2f4;font:17px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,"Avenir Next","Segoe UI",system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0 0 12px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.btn{min-height:46px;padding:8px 20px;border-radius:8px;border:0;background:var(--acc);color:#fff;font-weight:600}
+.btn:hover{background:#084a4f}
+.btn.ghost{background:none;border:1.5px solid currentColor;color:inherit}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* Start */
+#start{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:100vh}
+#start .pic{overflow:hidden;background:#33415c}
+#start .pic svg{width:100%;height:100%;display:block}
+#start .txt{padding:clamp(24px,4.5vw,64px);align-self:center;max-width:620px}
+#start h1{font-size:clamp(34px,4.6vw,58px);font-weight:800;margin-bottom:22px}
+fieldset{border:0;padding:0;margin:22px 0}
+legend{font-weight:600;padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #8fa0b3;border-radius:8px}
+.seg input:checked+span{background:var(--lamp);border-color:var(--lamp);color:#2a1d00;font-weight:600}
+.seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+#start .btn{background:var(--lamp);color:#2a1d00;font-size:19px;padding:10px 26px}
+#start .btn.ghost{background:none;color:#eef2f4;font-size:17px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){#start{grid-template-columns:1fr}#start .pic{height:210px}#start .txt{align-self:start}}
+
+/* Spiel */
+#game{max-width:1280px;margin:0 auto;padding:12px 16px 28px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#clock{margin-right:auto;font-size:18px}
+#clock b{font-family:Archivo,"Avenir Next","Segoe UI",sans-serif;font-size:26px;font-variant-numeric:tabular-nums;margin-left:6px}
+#clock.low b{color:var(--lamp)}
+#scene{border-radius:6px;overflow:hidden;background:var(--wall)}
+#scene svg{display:block;width:100%;height:auto}
+.hot{cursor:pointer;outline:none}
+.hot .ring{fill:transparent;stroke:transparent;stroke-width:5}
+.hot:hover .ring,.hot:focus-visible .ring{stroke:var(--lamp)}
+#things{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+#things button{text-align:left;background:#2b3a51;border:0;border-radius:6px;padding:9px 13px;color:#eef2f4;min-height:60px;line-height:1.25}
+#things button:hover{background:#374a66}
+#things b{display:block}
+#things small{font-size:15px;color:#bccad8}
+#things .open small{color:var(--lamp)}
+
+/* Dialog */
+dialog{border:0;padding:0;border-radius:10px;width:min(900px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--paper);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(14,21,33,.78)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:25px;font-weight:800}
+.x{width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;border-radius:8px}
+.x:hover{background:var(--pan)}
+.x:focus-visible,dialog :focus-visible{outline-color:var(--acc)}
+.db{padding:20px;overflow:auto;-webkit-overflow-scrolling:touch}
+.db h3{font-size:19px;margin:4px 0 8px}
+.note{background:#ffe98f;color:#33290a;padding:16px 18px;font:21px/1.4 "Bradley Hand","Segoe Print","Comic Sans MS",cursive;box-shadow:0 3px 0 #d9bf53;margin:0 0 18px;max-width:560px}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.code{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--pan);padding:14px 16px;border-radius:8px;margin-top:16px}
+.code label{font-weight:600;flex-basis:100%}
+.code input{width:190px;height:54px;font-size:28px;letter-spacing:.22em;text-align:center;border:2px solid #7c8994;border-radius:6px;background:#fff;font-variant-numeric:tabular-nums}
+.msg{flex-basis:100%;min-height:1.5em;margin:0;font-weight:600}
+.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.sol{border-left:5px solid var(--ok);background:#edf6ef;padding:14px 18px;margin:0 0 18px}
+.sol h3{color:var(--ok)}.sol p:last-child,.sol ul:last-child{margin-bottom:0}
+ul{margin:0 0 12px;padding-left:22px}li{margin-bottom:5px}
+/* Diagramm */
+.ch{display:block;width:100%;height:auto;max-width:640px}
+.ch text{font:14px "Source Sans 3","Segoe UI",system-ui,sans-serif;fill:#3d4650}
+.ch .b{font-weight:700;font-size:16px}
+.ch .d{fill:var(--dem)}.ch .s{fill:var(--sup)}
+input[type=range]{width:100%;height:40px;accent-color:var(--acc);margin:0}
+.ctl{margin:8px 0;max-width:640px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,1fr)}}
+.gal figure{margin:0;border:9px solid #4b3526;background:#fff;padding:6px}
+.gal figcaption{display:flex;align-items:center;justify-content:space-between;padding:0 2px 0 12px;font:800 22px Archivo,"Avenir Next","Segoe UI",sans-serif}
+/* Zuordnen */
+.cut{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:6px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cut blockquote{margin:0}
+.cut.news blockquote{font-family:Georgia,"Times New Roman",serif;font-size:18px}
+.who{font-weight:700;color:var(--acc)}
+select{width:100%;min-height:46px;padding:6px 8px;border:1.5px solid #7c8994;border-radius:6px;background:#fff}
+@media(max-width:640px){.cut{grid-template-columns:1fr}}
+/* Arbeitsblatt */
+.sheet{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sheet section{border:2px solid #17434a;border-radius:4px;padding:14px}
+.sheet h3{font-size:21px}
+.sheet label{display:block;font-size:16px;color:var(--mut);margin-top:10px}
+.sheet select{color:var(--ink);font-size:17px}
+@media(max-width:640px){.sheet{grid-template-columns:1fr}}
+/* Schalter */
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.st .seg span{border-color:#7c8994;min-width:84px;justify-content:center}
+.st .seg input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.st .seg{flex-wrap:nowrap}
+@media(max-width:600px){.st{grid-template-columns:1fr}}
+/* Chat */
+.chat{background:#dfe8ea;padding:16px;border-radius:8px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:82%;padding:8px 13px;border-radius:12px 12px 12px 2px;background:#fff;align-self:flex-start}
+.bub.me{align-self:flex-end;background:#c9ecd9;border-radius:12px 12px 2px 12px}
+.bub i{font-style:normal;font-weight:700;color:var(--acc);display:block;font-size:15px}
+.bub time{float:right;font-size:13px;color:var(--mut);margin:6px 0 -3px 12px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.tw{overflow-x:auto}.tw table{min-width:620px}
+/* Fehler markieren */
+.sheet select.err,.cut select.err{border:3px solid var(--bad);background:#fdeceb}
+.errt{display:block;color:var(--bad);font-size:16px;font-weight:600;margin-top:3px}
+.cut .errt{grid-column:2}
+@media(max-width:640px){.cut .errt{grid-column:1}}
+/* Karteikarte */
+.kk{border:1px solid #b9c4ca;border-top:6px solid var(--acc);background:#fbfcfc;padding:14px 18px;margin:0 0 18px}
+.kk .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+.kk .pair p{margin:0 0 8px}
+.kk .pair h4{margin:0 0 4px;font:700 18px Archivo,"Avenir Next","Segoe UI",sans-serif}
+.kk>p:last-child{margin:6px 0 0}
+@media(max-width:640px){.kk .pair{grid-template-columns:1fr}}
+/* Hilfen */
+.q{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);background:#fff;color:var(--acc);font:800 21px Archivo,"Avenir Next","Segoe UI",sans-serif;padding:0}
+.q:hover,.q[aria-expanded=true]{background:var(--acc);color:#fff}
+.help{background:#e3f0f1;border-left:5px solid var(--acc);padding:10px 14px;margin:8px 0 12px;font-size:17px}
+.help p:last-child,.help ul:last-child{margin-bottom:0}
+.hq{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dh .q{margin-left:auto}
+.gal figure .help{margin:8px 0 2px;padding:8px 10px;font-size:16px;line-height:1.4}
+.gal{align-items:start}
+/* Ende */
+#end{background:var(--paper);color:var(--ink);min-height:100vh}
+#end .in{max-width:980px;margin:0 auto;padding:clamp(24px,5vw,60px) 20px}
+#end h1{font-size:clamp(32px,5vw,52px);font-weight:800;margin-bottom:14px}
+#end h2{font-size:26px;margin:34px 0 12px}
+#end :focus-visible{outline-color:var(--acc)}
+.lead{font-size:20px;max-width:62ch}
+@media(prefers-reduced-motion:no-preference){.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}}
+</style>
+</head>
+<body>
+<div id="start">
+  <div class="pic" id="pic"></div>
+  <div class="txt">
+    <h1>Altbau, 3. Stock</h1>
+    <p>Sina hat ihre Ausbildung in Bayreuth abgeschlossen und eine Stelle in Frankfurt gefunden. Nur eine Wohnung fehlt noch. Heute begleitet ihr sie zur Besichtigung: 62 Interessenten, 54 m², ein einziger Termin.</p>
+    <p>Ihr seid die Letzten in der Wohnung. Dann fällt die Tür ins Schloss. Das Display am Türschloss wird rot, die Maklerin ist längst weg, und euer Zug nach Hause wartet nicht.</p>
+    <fieldset><legend>Zeit bis zur Abfahrt</legend><div class="seg">
+      <label><input type="radio" name="t" value="30"><span>30 Minuten</span></label>
+      <label><input type="radio" name="t" value="40" checked><span>40 Minuten</span></label>
+      <label><input type="radio" name="t" value="0"><span>Ohne Zeitlimit</span></label>
+    </div></fieldset>
+    <div class="acts"><button class="btn" id="go">Spiel starten</button><button class="btn ghost" id="cont" hidden>Weiterspielen</button></div>
+  </div>
+</div>
+
+<div id="game" hidden>
+  <div class="bar">
+    <div id="clock"></div>
+    <button class="btn ghost" id="bInfo">Nachschlagen</button>
+    <button class="btn ghost" id="bHint">Tipp</button>
+    <button class="btn ghost" id="bNew">Neu starten</button>
+  </div>
+  <div id="scene"></div>
+  <div id="things"></div>
+</div>
+
+<div id="end" hidden></div>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button class="q" id="dq" aria-label="Hilfe zu dieser Station" aria-expanded="false" aria-controls="dhelp" data-h="dhelp" hidden>?</button><button class="x" id="dx" aria-label="Schließen">×</button></div><div class="db"><div class="help" id="dhelp" hidden></div><div id="db"></div></div></dialog>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='escape-markteingriffe-v1';
+/* ---------- Lösungen: hier lassen sich Codes und Inhalte anpassen ---------- */
+const CODE={box:'1464',drawer:'5423',safe:'16126'};
+const ART=['Höchstpreis','Mindestpreis','Subvention','Transferzahlung'];
+const CASES=[
+ {w:'Timo',t:'„Der Staat sollte einen maximalen Mietpreis pro m² festlegen.“',a:0},
+ {w:'Florian',t:'„Es braucht einen so hohen Mindestlohn, dass man sich eine hübsche Wohnung leisten kann.“',a:1},
+ {w:'Marie',t:'„Wenn man Vermieter bezuschusst, werden auch mehr Wohnungen angeboten.“',a:2},
+ {w:'Elisa',t:'„Man sollte besser Wohngeld an Mieter zahlen.“',a:3},
+ {n:1,t:'Milch soll im Handel künftig mindestens 1,20 € je Liter kosten. Höfe sollen so vor dem Aus bewahrt werden.',a:1},
+ {n:1,t:'Familien erhalten künftig mehr Kindergeld. Eine Gegenleistung ist nicht nötig.',a:3},
+ {n:1,t:'Land unterstützt Bäckereien mit einem Zuschuss zu den Energiekosten. Brot soll bezahlbar bleiben.',a:2},
+ {n:1,t:'Nach der Missernte: Ein Kilo Mehl darf vorerst nicht mehr als 1,50 € kosten.',a:0}];
+const SHEET=[
+ {n:'Mindestpreis',b:'Beispiel: Mindestlohn',a:[1,0,0,1]},
+ {n:'Höchstpreis',b:'Beispiel: Mietpreisbegrenzung',a:[1,1,1,1]},
+ {n:'Transferzahlung',b:'Beispiel: Wohngeld an Mieter',a:[0,2,2,0]},
+ {n:'Subvention',b:'Beispiel: Zuschüsse an Vermieter',a:[0,4,3,0]}];
+const FIELDS=[
+ ['Einordnung',['marktkonform','marktinkonform']],
+ ['Folge',['Angebotsüberhang','Nachfrageüberhang','Nachfragekurve verschiebt sich nach rechts','Nachfragekurve verschiebt sich nach links','Angebotskurve verschiebt sich nach rechts','Angebotskurve verschiebt sich nach links']],
+ ['Preis',['festgesetzt über dem Gleichgewichtspreis','festgesetzt unter dem Gleichgewichtspreis','neuer, höherer Gleichgewichtspreis','neuer, niedrigerer Gleichgewichtspreis']],
+ ['Markt-Preis-Mechanismus',['bleibt erhalten','wird stark eingeschränkt oder ausgeschaltet']]];
+const STATE=[
+ ['Ein Höchstpreis wirkt nur, wenn er unter dem Gleichgewichtspreis liegt.',1,'Liegt er darüber, kann sich der Gleichgewichtspreis weiterhin bilden.'],
+ ['Gibt es einen Höchstpreis für Mieten, findet Sina sicher eine Wohnung.',0,'Die Miete wäre zwar niedriger, aber es entsteht ein Nachfrageüberhang. Viele Interessenten gehen leer aus.'],
+ ['Wohngeld lässt den Gleichgewichtspreis steigen, wenn alles andere gleich bleibt.',1,'Die Nachfrage steigt, die Nachfragekurve verschiebt sich nach rechts.'],
+ ['Zuschüsse an Vermieter lassen den Gleichgewichtspreis sinken, wenn alles andere gleich bleibt.',1,'Das Angebot steigt, die Angebotskurve verschiebt sich nach rechts.'],
+ ['Durch einen Mindestpreis scheiden mehr Anbieter aus dem Markt aus als ohne Eingriff.',0,'Es scheiden weniger aus. Der Preis verliert seine Ausschaltungsfunktion.'],
+ ['Bei einem marktkonformen Eingriff legt der Staat den Preis fest.',0,'Der Preis bildet sich weiter am Markt. Der Staat beeinflusst nur Angebot oder Nachfrage.']];
+/* Tipps: je Rätsel zwei Tipps, dann die Lösung */
+const HINTS=[
+ ['Umzugskarton',['Am Kühlschrank hängen ein Zettel und ein Diagramm. Schiebt die Preislinie und beobachtet die beiden Punkte.','Der Markt ist geräumt, wenn beide Punkte aufeinanderliegen. Beim Überhang zählt der Abstand der Punkte.','Gleichgewichtspreis 14, Gleichgewichtsmenge 600 (erste Ziffer 6), Überhang bei 10 €: 800 − 400 = 400 (erste Ziffer 4). Der Code ist 1464.']],
+ ['Inhalt des Kartons',['Fragt euch zuerst: Setzt der Staat selbst einen Preis fest, oder zahlt er Geld?','Geld an Haushalte ist eine Transferzahlung, Geld an Unternehmen eine Subvention. „Nicht mehr als“ heißt Höchstpreis, „mindestens“ heißt Mindestpreis.','Von oben nach unten: Höchstpreis, Mindestpreis, Subvention, Transferzahlung, Mindestpreis, Transferzahlung, Subvention, Höchstpreis.']],
+ ['Schreibtisch',['Der Zettel aus dem Karton nennt die Reihenfolge. Die Ziffern hängen an der Wand.','Beim Höchst- und Mindestpreis bleiben die Kurven liegen, nur eine Preislinie kommt dazu. Bei Zahlungen des Staates verschiebt sich eine Kurve.','Höchstpreis: Bild 5. Transferzahlung: Bild 4. Mindestpreis: Bild 2. Subvention: Bild 3. Der Code ist 5423.']],
+ ['Tresor',['Im Schreibtisch liegt das Tablet mit der Simulation. Arbeitet die drei Zeilen des Zettels nacheinander ab und setzt dazwischen zurück.','Der neue Gleichgewichtspreis steht dort, wo sich die durchgezogenen Kurven schneiden. Beim Höchstpreis zählt wieder der Abstand der beiden Punkte.','Wohngeld: 16 €. Zuschuss: 12 €. Höchstpreis 8 €: 900 − 300 = 600, erste Ziffer 6. Der Code ist 16126.']],
+ ['Übersicht im Tresor',['Teilt die vier Eingriffe zuerst in zwei Paare: Wo bildet sich der Preis noch am Markt?','Marktkonform sind Transferzahlung und Subvention. Der festgesetzte Mindestpreis liegt über, der Höchstpreis unter dem Gleichgewichtspreis.','Mindestpreis: marktinkonform, Angebotsüberhang, über dem Gleichgewichtspreis, eingeschränkt. Höchstpreis: marktinkonform, Nachfrageüberhang, unter dem Gleichgewichtspreis, eingeschränkt. Transferzahlung: marktkonform, Nachfragekurve nach rechts, höherer Preis, bleibt erhalten. Subvention: marktkonform, Angebotskurve nach rechts, niedrigerer Preis, bleibt erhalten.']],
+ ['Wohnungstür',['Stellt euch zu jeder Aussage das passende Diagramm vor.','Drei Aussagen stimmen, drei stimmen nicht.','Wahr, falsch, wahr, wahr, falsch, falsch.']]];
+
+/* Hilfen hinter den Fragezeichen (kosten keine Zeit, verraten die Lösung nicht) */
+const PHELP=[
+ 'Nur die blaue Kurve hat sich bewegt, und zwar nach links. Wird bei gleichem Preis jetzt mehr oder weniger nachgefragt?',
+ 'Die Kurven bleiben liegen. P₁ ist ein fester Preis über dem Schnittpunkt. Wem nützt ein hoher Preis: den Anbietern oder den Nachfragern?',
+ 'Nur die orange Kurve hat sich bewegt, und zwar nach rechts. Bei gleichem Preis wird jetzt mehr angeboten. Wer müsste dafür Geld bekommen?',
+ 'Nur die blaue Kurve hat sich bewegt, und zwar nach rechts. Bei gleichem Preis wird jetzt mehr nachgefragt. Wer müsste dafür Geld bekommen?',
+ 'Die Kurven bleiben liegen. P₁ ist ein fester Preis unter dem Schnittpunkt. Wem nützt ein niedriger Preis: den Anbietern oder den Nachfragern?',
+ 'Nur die orange Kurve hat sich bewegt, und zwar nach links. Wird bei gleichem Preis jetzt mehr oder weniger angeboten?'];
+const SHELP=[
+ 'Schaut auf Bild 2. Lest bei P₁ beide Mengen ab: Welche ist größer, die angebotene oder die nachgefragte?',
+ 'Schaut auf Bild 5. Lest bei P₁ beide Mengen ab: Welche ist größer, die angebotene oder die nachgefragte?',
+ 'Schaut auf Bild 4. Welche Kurve bewegt sich? Liegt der neue Schnittpunkt höher oder tiefer als der alte?',
+ 'Schaut auf Bild 3. Welche Kurve bewegt sich? Liegt der neue Schnittpunkt höher oder tiefer als der alte?'];
+const DHELP=[
+ 'Stellt euch den Gleichgewichtspreis von 14 € vor. Was ändert sich, wenn der Staat höchstens 20 € erlaubt?',
+ 'Denkt an die Simulation mit 8 €: Wie viele Wohnungen wurden nachgefragt, wie viele angeboten?',
+ 'Denkt an das Tablet: Wohin ist der Schnittpunkt gewandert, als ihr das Wohngeld erhöht habt?',
+ 'Denkt an das Tablet: Wohin ist der Schnittpunkt gewandert, als ihr die Zuschüsse erhöht habt?',
+ 'Ein Mindestpreis liegt über dem Gleichgewichtspreis. Ist es für Anbieter mit hohen Kosten dann leichter oder schwerer, sich zu halten?',
+ 'Vergleicht: Bei welchen Eingriffen gab es auf den Bildern eine feste Preislinie P₁?'];
+const HELP={
+ fridge:'<ul><li>Verschiebt den Regler: Die grüne Linie zeigt die Miete. Die Punkte zeigen, wie viele Wohnungen zu diesem Preis nachgefragt und angeboten werden. Die Menge lest ihr unten ab.</li><li><b>Gleichgewicht:</b> Angebotene und nachgefragte Menge sind gleich groß.</li><li><b>Überhang:</b> der Unterschied zwischen den beiden Mengen.</li></ul>',
+ sort:'<p>Stellt euch bei jedem Zettel zwei Fragen:</p><ul><li>Legt der Staat einen Preis fest? Dann: Darf er nicht überschritten oder nicht unterschritten werden?</li><li>Oder zahlt der Staat Geld? Dann: Bekommen es private Haushalte oder Unternehmen?</li></ul><p>Auch ein Lohn ist ein Preis, nämlich der Preis für Arbeit.</p>',
+ pics:'<ul><li><b>Grüne Linie P₁:</b> Der Staat legt einen Preis fest. Die Kurven bleiben, wo sie sind.</li><li><b>Verschobene Kurve:</b> Bei gleichem Preis wird mehr oder weniger nachgefragt (blau) oder angeboten (orange).</li></ul><p>Nicht jedes Bild wird gebraucht. Das Fragezeichen unter einem Bild hilft euch bei diesem Bild weiter.</p>',
+ drawer:'<p>Der Merkzettel aus dem Umzugskarton nennt vier Eingriffe. Sucht zu jedem das passende Bild an der Wand und tippt die Bildnummern in dieser Reihenfolge ein.</p>',
+ tab:'<ul><li>Bewegt immer nur einen Regler und setzt danach zurück.</li><li>Gestrichelt ist die alte Kurve, durchgezogen die neue. Der neue Gleichgewichtspreis liegt dort, wo sich die durchgezogenen Kurven schneiden.</li><li>Beim festgesetzten Preis seht ihr zwei Punkte. Der Überhang ist der Unterschied zwischen ihren Mengen.</li></ul>',
+ sheet:'<p>Beginnt mit der Einordnung: Die Testfrage auf der Karteikarte hilft euch dabei. Die Bilder an der Wand und das Tablet helfen euch weiter. Eure Eingaben bleiben gespeichert, wenn ihr das Fenster schließt.</p>',
+ door:'<p>Nehmt euch jede Aussage einzeln vor und überlegt, welches Bild oder welche Simulation dazu passt. Die Übersicht könnt ihr im Tresor noch einmal ansehen.</p>'};
+const KONFORM=`<div class="kk"><h3>Marktkonform oder marktinkonform?</h3><p>„Konform“ heißt „im Einklang mit“. Die Frage ist also: Passt der Eingriff zur Preisbildung am Markt?</p><div class="pair"><div><h4>Marktkonform</h4><p>Der Staat verändert nur die Bedingungen. Angebot oder Nachfrage ändern sich, und am Markt bildet sich ein neuer Gleichgewichtspreis. Der Markt-Preis-Mechanismus bleibt erhalten.</p><p><b>Beispiel:</b> Auf Limonade kommt eine neue Steuer. Wie teuer Limonade wird, entscheidet sich weiterhin am Markt.</p></div><div><h4>Marktinkonform</h4><p>Der Staat greift direkt in den Preis ein. Angebot und Nachfrage können sich nicht mehr frei ausgleichen. Der Markt-Preis-Mechanismus wird stark eingeschränkt oder ausgeschaltet.</p><p><b>Beispiel:</b> Der Staat schreibt vor, dass jede Flasche Limonade genau 1 € kostet.</p></div></div><p><b>Testfrage:</b> Kann sich der Preis nach dem Eingriff noch frei durch Angebot und Nachfrage bilden? Ja: marktkonform. Nein: marktinkonform.</p></div>`;
+const qb=(id,lab)=>`<button type="button" class="q" data-h="${id}" aria-expanded="false" aria-controls="${id}" aria-label="${lab}">?</button>`;
+const hp=(id,t)=>`<div class="help" id="${id}" hidden>${t}</div>`;
+
+/* ---------- Zustand ---------- */
+const fresh=()=>({lv:0,min:40,el:0,pen:0,h:[0,0,0,0,0,0],late:0,done:0,ans:{}});
+let S=fresh(),running=false,cur='',last=0,fails=0,block=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+
+/* ---------- Diagramm (gleiche Farben wie auf der Lernseite) ----------
+   Mietmarkt: Nachfrage q = 1300 − 50p, Angebot q = 50p − 100, Gleichgewicht 14 € / 600 */
+const qd=(p,s=0)=>1300+s-50*p,qs=(p,s=0)=>50*p-100+s;
+function chart(o={}){
+ const W=560,H=400,l=52,r=16,t=26,b=52,X=1400,Y=24,x=q=>l+q/X*(W-l-r),y=p=>H-b-p/Y*(H-t-b);
+ let g='';
+ for(let p=0;p<=Y;p+=2)g+=`<path d="M${l} ${y(p)}H${W-r}" stroke="#d8dde3"/><text x="${l-7}" y="${y(p)+5}" text-anchor="end">${p} €</text>`;
+ for(let q=0;q<=X;q+=100)g+=`<path d="M${x(q)} ${t}V${H-b}" stroke="${q%200?'#e9ecef':'#d8dde3'}"/>`+(q%200?'':`<text x="${x(q)}" y="${H-b+18}" text-anchor="${q===X?'end':'middle'}">${q}</text>`);
+ g+=`<path d="M${l} ${t}V${H-b}H${W-r}" fill="none" stroke="#15191e" stroke-width="1.6"/><text x="${W-r}" y="${H-12}" text-anchor="end">Menge (Wohnungen)</text><text x="4" y="15">Miete pro m²</text>`;
+ const seg=(f,s,c,old,lab)=>{let P=[];for(let p=0;p<=Y;p+=.25){const q=f(p,s);if(q>=0&&q<=X)P.push([q,p])}const a=P[0],z=P[P.length-1];
+  return `<path d="M${x(a[0])} ${y(a[1])}L${x(z[0])} ${y(z[1])}" stroke="var(--${c})" stroke-width="3.5" stroke-linecap="round"${old?' opacity=".4" stroke-dasharray="7 7"':''}/>`+(lab?`<text class="b ${c==='dem'?'d':'s'}" x="${x(z[0])+(c==='dem'?28:-28)}" y="${y(z[1])+14}" text-anchor="${c==='dem'?'start':'end'}">${lab}</text>`:'')};
+ const D=o.d||0,A=o.s||0;
+ if(D)g+=seg(qd,0,'dem',1);if(A)g+=seg(qs,0,'sup',1);
+ g+=seg(qd,D,'dem',0,D?'Nachfrage neu':'Nachfrage')+seg(qs,A,'sup',0,A?'Angebot neu':'Angebot');
+ if(o.p!=null){g+=`<path d="M${l} ${y(o.p)}H${W-r}" stroke="var(--acc)" stroke-width="2.5"/>`;[qd(o.p,D),qs(o.p,A)].forEach(q=>{if(q>=0&&q<=X)g+=`<path d="M${x(q)} ${y(o.p)}V${H-b}" stroke="#15191e" stroke-dasharray="4 4" opacity=".6"/><circle cx="${x(q)}" cy="${y(o.p)}" r="7" fill="#15191e" stroke="#fff" stroke-width="2"/>`})}
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preis-Mengen-Diagramm des Mietmarkts mit Angebots- und Nachfragekurve">${g}</svg>`}
+/* Bilder an der Wand: 1 N links, 2 Mindestpreis, 3 A rechts, 4 N rechts, 5 Höchstpreis, 6 A links */
+const PICS=[{n:-32},{p:-32},{a:32},{n:32},{p:32},{a:-32}];
+function mini(o){const cx=105,cy=88,R=46;
+ const N=s=>`M${cx-R+s} ${cy-R}L${cx+R+s} ${cy+R}`,A=s=>`M${cx-R+s} ${cy+R}L${cx+R+s} ${cy-R}`;
+ const k='fill="none" stroke-width="3.2" stroke-linecap="round"',old='opacity=".4" stroke-dasharray="5 6"';
+ const ar=(s,y0)=>{const x0=cx+(y0<cy?-1:1)*0,d=Math.sign(s);return `<path d="M${x0-d*9} ${y0}h${d*18}m${-d*6} -5l${d*6} 5l${-d*6} 5" fill="none" stroke="#15191e" stroke-width="2"/>`};
+ let g=`<path d="M28 16V156H200" fill="none" stroke="#15191e" stroke-width="2"/><text x="32" y="13">Preis</text><text x="200" y="172" text-anchor="end">Menge</text>`;
+ if(o.n)g+=`<path d="${N(0)}" ${k} ${old} stroke="var(--dem)"/>`;if(o.a)g+=`<path d="${A(0)}" ${k} ${old} stroke="var(--sup)"/>`;
+ g+=`<path d="${N(o.n||0)}" ${k} stroke="var(--dem)"/><path d="${A(o.a||0)}" ${k} stroke="var(--sup)"/>`;
+ g+=`<text class="b d" x="${cx+R+(o.n||0)+5}" y="${cy+R+5}">N${o.n?'₁':''}</text><text class="b s" x="${cx+R+(o.a||0)+5}" y="${cy-R+3}">A${o.a?'₁':''}</text>`;
+ g+=`<path d="M28 ${cy}H${cx}" stroke="#15191e" stroke-dasharray="4 4" opacity=".6"/><text x="5" y="${cy+5}">P</text>`;
+ if(o.p)g+=`<path d="M28 ${cy+o.p}H180" stroke="var(--acc)" stroke-width="3"/><text x="4" y="${cy+o.p+5}">P₁</text>`;
+ return `<svg class="ch" viewBox="0 0 210 178" role="img" aria-label="Diagramm: ${o.p?(o.p<0?'Preislinie oberhalb des Schnittpunkts':'Preislinie unterhalb des Schnittpunkts'):(o.n?'Kurve N':'Kurve A')+' nach '+((o.n||o.a)>0?'rechts':'links')+' verschoben'}">${g}</svg>`}
+
+/* ---------- Szene ---------- */
+let skyN=0;function skyline(x,y,w,h){const sid='sky'+(++skyN);let g=`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 360 290" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="${sid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27365a"/><stop offset=".62" stop-color="#7a6a8e"/><stop offset="1" stop-color="#e39a6b"/></linearGradient></defs><rect width="360" height="290" fill="url(#${sid})"/>`;
+ const back=[[0,150,40],[52,120,34],[120,135,44],[206,110,36],[262,140,40],[318,125,42]],front=[[18,175,46],[78,95,40],[138,165,50],[176,60,42],[232,150,44],[290,100,38],[334,180,30]];
+ back.forEach(([a,t,b])=>g+=`<rect x="${a}" y="${t}" width="${b}" height="200" fill="#4b4a6b"/>`);
+ front.forEach(([a,t,b],i)=>{g+=`<rect x="${a}" y="${t}" width="${b}" height="240" fill="#232c47"/>`;if(i===3)g+=`<path d="M${a+21} ${t}V${t-34}" stroke="#232c47" stroke-width="3"/><circle cx="${a+21}" cy="${t-34}" r="2.5" fill="#ff7b6b"/>`;
+  for(let yy=t+10;yy<270;yy+=13)for(let xx=a+6;xx<a+b-6;xx+=9)if((xx*7+yy*13+i*5)%11<4)g+=`<rect x="${xx}" y="${yy}" width="5" height="6" fill="#ffd58a" opacity="${.55+((xx+yy)%4)/10}"/>`});
+ return g+`<rect y="262" width="360" height="28" fill="#1a2238"/></svg>`}
+$('#pic').innerHTML=`<svg viewBox="0 0 360 290" preserveAspectRatio="xMidYMax slice">${skyline(0,0,360,290)}</svg>`;
+
+function scene(){const L=S.lv;
+ const hot=(id,lab,ring,inner)=>`<g class="hot" role="button" tabindex="0" data-o="${id}" aria-label="${lab}">${inner}<path class="ring" d="${ring}"/></g>`;
+ let g=`<svg viewBox="0 0 1200 640"><defs><radialGradient id="gl" cx=".5" cy=".12" r=".75"><stop offset="0" stop-color="#ffdf9e" stop-opacity=".55"/><stop offset="1" stop-color="#ffdf9e" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1200" height="540" fill="#64777e"/><rect width="1200" height="26" fill="#7d8f95"/><path d="M0 26H1200" stroke="#50636a" stroke-width="3"/>
+ <rect y="516" width="1200" height="26" fill="#dfe3e1"/><rect y="542" width="1200" height="98" fill="#8a6038"/>`;
+ for(let i=0;i<9;i++)g+=`<path d="M${i*150-40} 640L${i*140+30} 542" stroke="#6f4b2a" stroke-width="2"/>`;
+ g+=`<path d="M0 586H1200" stroke="#6f4b2a" stroke-width="2"/>
+ <rect x="440" y="300" width="0" height="0"/><path d="M640 0V52" stroke="#222b30" stroke-width="3"/><circle cx="640" cy="64" r="13" fill="#fff0c9"/><rect x="633" y="44" width="14" height="10" fill="#222b30"/>`;
+ /* Fenster */
+ g+=`<rect x="262" y="84" width="356" height="286" fill="#eef0ec"/>${skyline(274,96,332,262)}<path d="M440 96V358M274 186H606" stroke="#eef0ec" stroke-width="9"/><rect x="248" y="366" width="384" height="17" fill="#f7f8f5"/><rect x="248" y="383" width="384" height="5" fill="#4d5f66"/>`;
+ /* Kühlschrank */
+ g+=hot('fridge','Kühlschrank','M42 196H206V552H42Z',`<rect x="46" y="200" width="156" height="350" rx="10" fill="#e7ecec"/><path d="M46 312H202" stroke="#a9b5b8" stroke-width="3"/><rect x="60" y="250" width="7" height="44" rx="3" fill="#8e9b9f"/><rect x="60" y="330" width="7" height="70" rx="3" fill="#8e9b9f"/><rect x="84" y="222" width="96" height="74" fill="#fff" stroke="#c4cdd0"/><path d="M96 230V286H172" fill="none" stroke="#15191e" stroke-width="2"/><path d="M104 236L162 280" stroke="#1f5fbf" stroke-width="3"/><path d="M104 280L162 236" stroke="#c2410c" stroke-width="3"/><circle cx="132" cy="224" r="5" fill="#b3261e"/><rect x="100" y="334" width="62" height="58" fill="#ffe98f" transform="rotate(-4 131 363)"/><path d="M109 350l42-3M110 361l38-3M111 372l30-2" stroke="#8a7622" stroke-width="2.5"/>`);
+ /* Handy */
+ g+=hot('phone','Handy','M536 320H590V372H536Z',`<rect x="545" y="326" width="36" height="42" rx="5" fill="#12171c"/><rect x="549" y="331" width="28" height="31" fill="#bfe3cf"/><rect x="552" y="335" width="16" height="6" rx="2" fill="#fff"/><rect x="558" y="345" width="16" height="6" rx="2" fill="#4d9c74"/>`);
+ /* Bilder */
+ let pics='';PICS.forEach((o,i)=>{const X=664+(i%3)*84,Y=104+Math.floor(i/3)*92;pics+=`<rect x="${X}" y="${Y}" width="74" height="80" fill="#4b3526"/><rect x="${X+6}" y="${Y+6}" width="62" height="68" fill="#fff"/><g transform="translate(${X+37} ${Y+34})" stroke-width="2.5"><path d="M${-16+(o.n||0)/4} -14L${16+(o.n||0)/4} 16" stroke="#1f5fbf"/><path d="M${-16+(o.a||0)/4} 16L${16+(o.a||0)/4} -14" stroke="#c2410c"/>${o.p?`<path d="M-24 ${o.p/3}H24" stroke="#0b5d63"/>`:''}</g><text x="${X+37}" y="${Y+69}" text-anchor="middle" font-size="14" font-weight="700" font-family="sans-serif" fill="#15191e">${i+1}</text>`});
+ g+=hot('pics','Bilder an der Wand','M656 96H914V284H656Z',pics);
+ /* Tresor */
+ g+=hot('safe','Tresor','M282 418H426V552H282Z',`<rect x="288" y="424" width="132" height="122" rx="5" fill="#39444b"/><rect x="298" y="434" width="112" height="102" fill="${L>=4?'#171d21':'#56646c'}"/>`+(L>=4?`<rect x="316" y="468" width="70" height="60" fill="#fff" transform="rotate(-5 350 498)"/><path d="M326 482h46M327 494h40M328 506h44" stroke="#8b979e" stroke-width="3"/><path d="M298 434L272 444V542L298 536Z" fill="#6b7a83"/>`:`<circle cx="334" cy="486" r="18" fill="#2a3338" stroke="#9eabb2" stroke-width="4"/><path d="M334 472v28M320 486h28" stroke="#9eabb2" stroke-width="3"/><rect x="368" y="466" width="30" height="40" fill="#1a2125"/><rect x="372" y="470" width="22" height="9" fill="#ff6f5e"/>`));
+ /* Karton */
+ g+=hot('box','Umzugskarton','M458 400H624V558H458Z',`<rect x="466" y="452" width="150" height="102" fill="#b98a56"/><path d="M466 452L482 430H632L616 452Z" fill="${L>=1?'#5d4022':'#cfa16c'}"/><path d="M616 452L632 430V530L616 554Z" fill="#96693b"/>`+(L>=1?`<path d="M466 452L446 424H470L482 430Z" fill="#cfa16c"/><path d="M500 440l16-26 40 4 22 22z" fill="#e9e6db"/><path d="M510 428l34 4M508 435l44 4" stroke="#8f8b7d" stroke-width="2"/>`:`<rect x="530" y="430" width="26" height="122" fill="#dcc08f" opacity=".8"/><rect x="522" y="470" width="42" height="28" rx="4" fill="#4a555b"/><path d="M531 470v-9a12 12 0 0 1 24 0v9" fill="none" stroke="#9eabb2" stroke-width="5"/>`)+`<text x="480" y="538" font-family="Segoe Print,Bradley Hand,cursive" font-size="17" fill="#4a3014">Uni</text>`);
+ /* Schreibtisch */
+ g+=hot('desk','Schreibtisch','M652 374H926V558H652Z',`<rect x="656" y="402" width="266" height="16" fill="#a8743f"/><rect x="668" y="418" width="14" height="136" fill="#8a5c2f"/><rect x="806" y="418" width="106" height="136" fill="#96673a"/><rect x="814" y="${L>=3?434:428}" width="90" height="36" fill="${L>=3?'#c08b54':'#b07c47'}" stroke="#75502a"/><rect x="814" y="474" width="90" height="72" fill="#b07c47" stroke="#75502a"/><circle cx="859" cy="${L>=3?454:446}" r="5" fill="#3c2a17"/><circle cx="859" cy="510" r="5" fill="#3c2a17"/>`+(L>=3?`<rect x="700" y="352" width="84" height="54" rx="4" fill="#1a2125" transform="skewX(-6) translate(40 0)"/><path d="M750 362l44 34M750 396l50-34" stroke="#8fc9cd" stroke-width="3"/>`:`<rect x="880" y="436" width="17" height="14" rx="2" fill="#33302b"/>`)+`<rect x="676" y="382" width="44" height="20" fill="#7d3f36"/><rect x="680" y="372" width="38" height="10" fill="#40606b"/>`);
+ /* Tür */
+ g+=`<rect x="962" y="110" width="196" height="434" fill="#e8ebe7"/>`+hot('door','Wohnungstür','M972 120H1148V546H972Z',`<rect x="976" y="124" width="168" height="418" fill="#cdd3cf"/><rect x="996" y="148" width="54" height="150" fill="none" stroke="#a3ada9" stroke-width="4"/><rect x="1070" y="148" width="54" height="150" fill="none" stroke="#a3ada9" stroke-width="4"/><rect x="996" y="372" width="128" height="140" fill="none" stroke="#a3ada9" stroke-width="4"/><rect x="986" y="310" width="32" height="54" rx="5" fill="#1a2125"/><rect x="991" y="316" width="22" height="13" fill="${L>=5?'#ffc96b':'#ff5f4d'}"/><g fill="#7c8a91"><circle cx="995" cy="339" r="2.4"/><circle cx="1002" cy="339" r="2.4"/><circle cx="1009" cy="339" r="2.4"/><circle cx="995" cy="347" r="2.4"/><circle cx="1002" cy="347" r="2.4"/><circle cx="1009" cy="347" r="2.4"/></g><rect x="1020" y="334" width="34" height="8" rx="4" fill="#8e9b9f"/>`);
+ g+=`<rect width="1200" height="640" fill="url(#gl)" pointer-events="none"/></svg>`;
+ $('#scene').innerHTML=g;
+ const T=[['phone','Handy',L?'neue Nachrichten':'Nachricht lesen',1],['fridge','Kühlschrank','Zettel und Diagramm',1],['box','Umzugskarton',L<1?'Zahlenschloss, 4 Ziffern':L<2?'offen, noch unsortiert':'offen',L>=1],['pics','Bilder','sechs Diagramme',1],['desk','Schreibtisch',L<3?'Zahlenschloss, 4 Ziffern':'offen, Tablet',L>=3],['safe','Tresor',L<4?'Zahlenschloss, 5 Ziffern':L<5?'offen, Übersicht fehlt':'offen',L>=4],['door','Wohnungstür',L<5?'verriegelt':'Transponder vorhanden',L>=5]];
+ $('#things').innerHTML=T.map(([i,n,s,o])=>`<button data-o="${i}" class="${o?'open':''}"><b>${n}</b><small>${s}</small></button>`).join('')}
+
+/* ---------- Dialoge ---------- */
+const dlg=$('#dlg');
+function show(title,html,id,help){cur=id||'';const q=$('#dq');q.hidden=!help;q.setAttribute('aria-expanded','false');$('#dhelp').hidden=true;$('#dhelp').innerHTML=help?HELP[help]:'';$('#dt').textContent=title;$('#db').innerHTML=html;if(!dlg.open)dlg.showModal();$('.db').scrollTop=0}
+const codeBox=(id,n,lab)=>`<form class="code" data-code="${id}" novalidate><label for="ci">${lab}</label><input id="ci" inputmode="numeric" autocomplete="off" maxlength="${n}" placeholder="${'–'.repeat(n)}"><button class="btn">Öffnen</button><p class="msg" role="status"></p></form>`;
+const bub=(w,t,z,me)=>`<div class="bub${me?' me':''}">${me?'':`<i>${w}</i>`}${t}<time>${z}</time></div>`;
+const opt=(arr,v)=>`<option value="">auswählen</option>`+arr.map((o,i)=>`<option value="${i}"${String(v)===String(i)?' selected':''}>${o}</option>`).join('');
+const MSG={
+ 1:['Die Zeitungen im Karton? Alte Ausschnitte für den Unterricht. Da müsste noch ein Merkzettel drunterliegen.','19:41'],
+ 2:['Die Bilder an der Wand hat mir mein letzter Kurs geschenkt. Schaut genau hin 😉','19:48'],
+ 3:['Super, das Tablet! Die Simulation darauf funktioniert auch offline.','19:56'],
+ 4:['Im Tresor liegt der Transponder für die Tür. Das Fach geht aber erst auf, wenn die Übersicht vollständig ist.','20:03'],
+ 5:['Fast geschafft! Das Schloss fragt jetzt noch ein paar Aussagen ab. Danke noch mal fürs Durchhalten!','20:09']};
+const ORDER=`<div class="note"><p><b>Code für den Schreibtisch</b></p><p>Die Nummern der passenden Bilder, in dieser Reihenfolge:</p><p>Höchstpreis, Transferzahlung, Mindestpreis, Subvention</p></div>`;
+const MODEL='<p>Alles gilt hier für das einfache Modell. Wie stark ein Mindestlohn oder eine Mietpreisbegrenzung in der Wirklichkeit wirkt, hängt von vielen weiteren Faktoren ab und wird unterschiedlich beurteilt.</p>';
+
+const V={
+ phone(){let h=bub('','Hallo Frau Dr. Weiß, wir waren gerade bei der Besichtigung und kommen nicht mehr raus! Die Maklerin geht nicht ans Telefon. Sie haben doch bis letzte Woche hier gewohnt?','19:33',1)+bub('Dr. Weiß (Vormieterin)','Oh je! Das Schloss verriegelt abends automatisch. Der Hausmeister hat einen Generalschlüssel, braucht aber bestimmt eine Stunde bis zu euch.','19:34')+bub('Dr. Weiß (Vormieterin)','Schneller geht es mit meinem Ersatztransponder. Der liegt noch im Tresor, ich hole meine restlichen Sachen erst morgen ab.','19:34')+bub('','Und der Code?','19:35',1)+bub('Dr. Weiß (Vormieterin)','Keine Ahnung mehr auswendig 🙈 Ich habe 30 Jahre VWL unterrichtet, bei mir hat jedes Schloss mit Angebot und Nachfrage zu tun. Fangt am Kühlschrank an!','19:35');
+  for(let i=1;i<=S.lv&&i<6;i++)if(MSG[i])h+=bub('Dr. Weiß (Vormieterin)',...MSG[i]);show('Handy',`<div class="chat">${h}</div>`,'phone')},
+ fridge(){show('Kühlschrank',`<div class="two"><div><div id="c1">${chart({p:20})}</div><div class="ctl"><label for="r1"><span>Miete pro m²</span><output id="o1">20 €</output></label><input type="range" id="r1" min="2" max="24" step="1" value="20"></div></div><div class="note"><p><b>Code für den Umzugskarton</b></p><p>1. Gleichgewichtspreis</p><p>2. Gleichgewichtsmenge (nur die erste Ziffer)</p><p>3. Überhang bei einer Miete von 10 € (nur die erste Ziffer)</p><p>Alles hintereinander eingeben!</p></div></div>`,'fridge','fridge');
+  $('#r1').oninput=e=>{$('#o1').textContent=e.target.value+' €';$('#c1').innerHTML=chart({p:+e.target.value})}},
+ box(){if(S.lv<1)return show('Umzugskarton','<p>Auf dem Karton steht „Uni“. Um das Klebeband liegt eine Kette mit einem Zahlenschloss.</p>'+codeBox('box',4,'Code mit 4 Ziffern'),'box');
+  if(S.lv<2){const a=S.ans.cases||[];return show('Umzugskarton',`<p>Im Karton liegen vier Trennfächer und lose Zettel: ein Ausdruck aus der Chatgruppe, in der Sina euch um Rat gefragt hatte, und Zeitungsausschnitte. Erst wenn alles im richtigen Fach steckt, lässt sich der Zwischenboden herausheben.</p><form id="f2">${CASES.map((c,i)=>`<div class="cut${c.n?' news':''}"><blockquote>${c.w?`<span class="who">${c.w}:</span> `:''}${c.t}</blockquote><select aria-label="Fach für Zettel ${i+1}" data-i="${i}">${opt(ART,a[i])}</select></div>`).join('')}<div class="code"><button class="btn">Einsortieren</button><p class="msg" role="status"></p></div></form>`,'box','sort')}
+  show('Umzugskarton','<p>Unter dem Zwischenboden klebt ein Merkzettel.</p>'+ORDER,'box')},
+ pics(){show('Bilder an der Wand',`<p>Sechs gerahmte Diagramme. Gestrichelt ist die Ausgangslage, durchgezogen die neue Lage. N steht für Nachfrage, A für Angebot.</p><div class="gal">${PICS.map((o,i)=>`<figure>${mini(o)}<figcaption><span>${i+1}</span>${qb('ph'+i,'Hilfe zu Bild '+(i+1))}</figcaption>${hp('ph'+i,PHELP[i])}</figure>`).join('')}</div>`,'pics','pics')},
+ desk(){if(S.lv<3)return show('Schreibtisch','<p>Die obere Schublade hat ein kleines Zahlenschloss.</p>'+(S.lv>=2?ORDER:'')+codeBox('drawer',4,'Code mit 4 Ziffern'),'desk',S.lv>=2?'drawer':'');
+  let d=0,s=0,on=false,p=14;
+  show('Schreibtisch: Tablet',`<div class="two"><div><h3>Simulation Mietmarkt</h3><div id="c4"></div>
+   <div class="ctl"><label for="sd"><span>Wohngeld: zusätzliche Nachfrage</span><output id="od"></output></label><input type="range" id="sd" min="0" max="400" step="100"></div>
+   <div class="ctl"><label for="ss"><span>Zuschüsse: zusätzliches Angebot</span><output id="os"></output></label><input type="range" id="ss" min="0" max="400" step="100"></div>
+   <div class="ctl"><label for="sp"><span>Staatlich festgesetzter Preis</span><output id="op"></output></label><input type="range" id="sp" min="0" max="22" step="2"></div>
+   <button class="btn ghost" id="rs" type="button">Auf Ausgangslage zurücksetzen</button></div>
+   <div><div class="note"><p><b>Code für den Tresor</b></p><p>1. Wohngeld, Nachfrage +200: neuer Gleichgewichtspreis</p><p>2. Zuschüsse, Angebot +200: neuer Gleichgewichtspreis</p><p>3. Höchstpreis 8 €: Überhang (nur die erste Ziffer)</p><p>Nach jedem Schritt zurücksetzen! Dann alles hintereinander eingeben.</p></div></div></div>`,'desk','tab');
+  const dr=()=>{$('#c4').innerHTML=chart({d,s,p:on?p:null});$('#od').textContent='+'+d+' Wohnungen';$('#os').textContent='+'+s+' Wohnungen';$('#op').textContent=on?p+' €':'keiner';$('#sd').value=d;$('#ss').value=s;$('#sp').value=on?p:0};
+  $('#sd').oninput=e=>{d=+e.target.value;dr()};$('#ss').oninput=e=>{s=+e.target.value;dr()};$('#sp').oninput=e=>{p=+e.target.value;on=p>0;dr()};$('#rs').onclick=()=>{d=s=0;on=false;dr()};dr()},
+ safe(){if(S.lv<4)return show('Tresor','<p>Ein kleiner Möbeltresor mit Tastenfeld.</p>'+codeBox('safe',5,'Code mit 5 Ziffern'),'safe');
+  if(S.lv<5){const a=S.ans.sheet||{};return show('Tresor',`<p>Im Tresor liegt eine Tafelübersicht mit Lücken. Dahinter ist ein verriegeltes Innenfach. An der Übersicht klemmt eine Karteikarte.</p>${KONFORM}<form id="f5"><div class="sheet">${SHEET.map((r,i)=>`<section><div class="hq"><h3>${r.n}</h3>${qb('sh'+i,'Hilfe zu '+r.n)}</div><div>${r.b}</div>${hp('sh'+i,SHELP[i])}${FIELDS.map((f,j)=>`<label>${f[0]}<select data-k="${i}${j}">${opt(f[1],a[''+i+j])}</select></label>`).join('')}</section>`).join('')}</div><div class="code"><button class="btn">Übersicht prüfen</button><p class="msg" role="status"></p></div></form>`,'safe','sheet')}
+  show('Tresor','<p>Das Innenfach ist leer. Den Transponder habt ihr schon.</p>'+table(),'safe')},
+ door(){if(S.lv<5)return show('Wohnungstür','<p>Das Display zeigt: „Nachtverriegelung aktiv. Transponder vorhalten.“</p><p>Einen Transponder habt ihr noch nicht.</p>','door');
+  const a=S.ans.door||[];show('Wohnungstür',`<p>Das Display erkennt den Transponder: „Sicherheitsabfrage. Sechs Aussagen bewerten.“</p><form id="f6">${STATE.map((s,i)=>`<div class="st"><div><div class="hq"><span id="q${i}">${s[0]}</span>${qb('dh'+i,'Hilfe zu Aussage '+(i+1))}</div>${hp('dh'+i,DHELP[i])}</div><div class="seg" role="radiogroup" aria-labelledby="q${i}"><label><input type="radio" name="d${i}" value="1"${a[i]===1?' checked':''}><span>wahr</span></label><label><input type="radio" name="d${i}" value="0"${a[i]===0?' checked':''}><span>falsch</span></label></div></div>`).join('')}<div class="code"><button class="btn">Tür öffnen</button><p class="msg" role="status"></p></div></form>`,'door','door')}
+};
+const table=()=>`<div class="tw"><table><thead><tr><th></th>${FIELDS.map(f=>`<th>${f[0]}</th>`).join('')}</tr></thead><tbody>${SHEET.map(r=>`<tr><th>${r.n}</th>${r.a.map((v,j)=>`<td>${FIELDS[j][1][v]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+const RES=[
+ ['Der Karton ist offen','<p>Bei 14 € werden genau so viele Wohnungen angeboten wie nachgefragt, nämlich 600. Bei 10 € stehen 800 nachgefragten nur 400 angebotene gegenüber: ein Nachfrageüberhang von 400 Wohnungen.</p>','Karton ansehen','box'],
+ ['Der Zwischenboden lässt sich herausheben','<ul><li>Der Staat setzt den Preis fest: <b>Höchstpreis</b> (darf nicht überschritten werden) oder <b>Mindestpreis</b> (darf nicht unterschritten werden).</li><li>Der Staat zahlt Geld: an Haushalte als <b>Transferzahlung</b>, an Unternehmen als <b>Subvention</b>.</li></ul><p>Darunter klebt ein Merkzettel:</p>'+ORDER,'Zurück ins Zimmer',''],
+ ['Die Schublade springt auf','<p>Höchst- und Mindestpreis lassen die Kurven, wo sie sind. Transferzahlungen verschieben die Nachfragekurve nach rechts, Subventionen die Angebotskurve.</p><p>Die Bilder 1 und 6 zeigen das Gegenteil: sinkende Nachfrage und sinkendes Angebot.</p>','Tablet ansehen','desk'],
+ ['Der Tresor ist offen','<p>Wohngeld erhöht die Nachfrage, der Gleichgewichtspreis steigt von 14 € auf 16 €. Zuschüsse erhöhen das Angebot, der Preis sinkt auf 12 €. In beiden Fällen werden am Ende 700 statt 600 Wohnungen vermietet.</p><p>Beim Höchstpreis von 8 € werden 900 Wohnungen nachgefragt, aber nur 300 angeboten. 600 Interessenten gehen leer aus.</p>','Tresor ansehen','safe'],
+ ['Das Innenfach gibt den Transponder frei','<p><b>Marktkonform</b> heißt: Der Preis bildet sich weiter am Markt. <b>Marktinkonform</b> heißt: Der Staat setzt den Preis fest und schränkt den Markt-Preis-Mechanismus stark ein oder schaltet ihn aus.</p>'+table(),'Zur Wohnungstür','door']];
+function solve(){S.lv++;fails=0;save();scene();if(S.lv===6)return finish();const r=RES[S.lv-1];show(r[0],`<div class="sol">${r[1]}</div><button class="btn" id="nx">${r[2]}</button>`,'res');$('#nx').onclick=()=>r[3]?V[r[3]]():dlg.close();$('#nx').focus()}
+function wrong(form,text){const m=form.querySelector('.msg');fails++;m.className='msg bad';form.classList.remove('shake');void form.offsetWidth;form.classList.add('shake');
+ if(fails%3===0){block=Date.now()+15000;const b=form.querySelector('button');b.disabled=true;const tick=()=>{const r=Math.ceil((block-Date.now())/1000);if(!form.isConnected)return;if(r<=0){b.disabled=false;m.textContent='';return}m.textContent=`${text} Das Schloss ist für ${r} Sekunden gesperrt.`;setTimeout(tick,250)};tick()}else m.textContent=text}
+const unmark=x=>{x.classList.remove('err');x.removeAttribute('aria-invalid');const n=x.nextElementSibling;if(n&&n.className==='errt')n.remove()};
+function mark(all,bad,text){all.forEach(unmark);bad.forEach(x=>{x.classList.add('err');x.setAttribute('aria-invalid','true');x.insertAdjacentHTML('afterend',`<span class="errt">${text}</span>`)});if(bad[0])bad[0].scrollIntoView({block:'center'})}
+const locked=form=>{if(Date.now()>=block)return false;const m=form.querySelector('.msg');m.className='msg bad';m.textContent=`Noch ${Math.ceil((block-Date.now())/1000)} Sekunden gesperrt.`;return true};
+$('#db').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(locked(f))return;const m=f.querySelector('.msg');
+ if(f.dataset.code){const v=f.querySelector('input').value.replace(/\D/g,''),k=f.dataset.code,need=CODE[k];if(v!==need&&Object.values(CODE).includes(v)){const o=Object.keys(CODE).find(x=>CODE[x]===v);m.className='msg bad';m.textContent=`Dieser Code passt nicht hier, sondern ${{box:'am Umzugskarton',drawer:'am Schreibtisch',safe:'am Tresor'}[o]}.`;return}if(v.length<need.length){m.className='msg bad';m.textContent=`Der Code hat ${need.length} Ziffern.`;return}
+  if(v===need){const at={box:0,drawer:2,safe:3}[k];if(S.lv<at){S.lv=at} if(k==='drawer'&&S.lv===2||k==='box'&&S.lv===0||k==='safe'&&S.lv===3)solve()}else wrong(f,'Das Schloss bleibt zu.');return}
+ const gaps=(n)=>{m.className='msg bad';m.textContent=n===1?'Ein Feld ist noch leer.':`${n} Felder sind noch leer.`};
+ if(f.id==='f2'){const s=$$('#f2 select'),e0=s.filter(x=>x.value==='');if(e0.length){mark(s,e0,'Noch leer');return gaps(e0.length)}const bad=s.filter((x,i)=>+x.value!==CASES[i].a),w=bad.length;mark(s,bad,'Falsches Fach');w?wrong(f,w===1?'Ein Zettel steckt im falschen Fach.':`${w} Zettel stecken im falschen Fach.`):solve()}
+ if(f.id==='f5'){const s=$$('#f5 select'),e0=s.filter(x=>x.value==='');if(e0.length){mark(s,e0,'Noch leer');return gaps(e0.length)}const bad=s.filter(x=>+x.value!==SHEET[+x.dataset.k[0]].a[+x.dataset.k[1]]),w=bad.length;mark(s,bad,'Stimmt noch nicht');w?wrong(f,w===1?'Ein Feld stimmt noch nicht.':`${w} Felder stimmen noch nicht.`):solve()}
+ if(f.id==='f6'){const a=STATE.map((_,i)=>{const r=f.querySelector(`input[name=d${i}]:checked`);return r?+r.value:null});const g=a.filter(v=>v===null).length;if(g)return gaps(g);a.some((v,i)=>v!==STATE[i][1])?wrong(f,'Abfrage nicht bestanden. Mindestens eine Bewertung stimmt nicht.'):solve()}
+});
+$('#db').addEventListener('change',e=>{const t=e.target;if(t.matches('select.err'))unmark(t);if(t.closest('#f2'))S.ans.cases=$$('#f2 select').map(s=>s.value);else if(t.closest('#f5'))(S.ans.sheet=S.ans.sheet||{})[t.dataset.k]=t.value;else if(t.closest('#f6'))(S.ans.door=S.ans.door||[])[+t.name[1]]=+t.value;else return;save()});
+
+/* ---------- Nachschlagen, Tipps ---------- */
+$('#bInfo').onclick=()=>show('Nachschlagen',`
+<h3>Gleichgewicht und Überhänge</h3><p>Beim Gleichgewichtspreis stimmen angebotene und nachgefragte Menge überein, der Markt ist geräumt. Liegt der Preis darüber, entsteht ein Angebotsüberhang. Liegt er darunter, entsteht ein Nachfrageüberhang.</p>
+<h3>Mindestpreis</h3><p>Ein staatlicher Preis, der nicht unterschritten werden darf. Er schützt die Anbieter vor einem Preisverfall und liegt über dem Gleichgewichtspreis. Es scheiden weniger Anbieter aus, als es ohne den Eingriff der Fall wäre.</p>
+<h3>Höchstpreis</h3><p>Ein staatlicher Preis, der nicht überschritten werden darf. Er schützt die Nachfrager bei lebensnotwendigen Gütern. Viele Anbieter sind zu diesem Preis nicht mehr bereit anzubieten, die Versorgung kann darunter leiden.</p>
+<h3>Transferzahlung</h3><p>Geld des Staates an private Haushalte ohne Gegenleistung. Die Haushalte können mehr nachfragen.</p>
+<h3>Subvention</h3><p>Geld des Staates an Unternehmen. Zum gleichen Preis können mehr Anbieter ihre Güter anbieten.</p>
+${KONFORM}
+<p>Zum Ausprobieren mit Reglern: <a href="https://tebersberger.github.io/Angebot-und-Nachfrage/" target="_blank" rel="noopener">Lernseite „Angebot und Nachfrage“</a></p>`,'info');
+function hint(){const l=S.lv,[n,h]=HINTS[l],u=S.h[l];
+ show('Tipp: '+n,(u?`<ul>${h.slice(0,u).map(t=>`<li>${t}</li>`).join('')}</ul>`:'<p>Zu diesem Rätsel gibt es zwei Tipps. Danach könnt ihr die Lösung ansehen.</p>')+(u<3?`<button class="btn" id="hb">${u<2?`Tipp ${u+1} anzeigen`:'Lösung anzeigen'}${S.min?(u<2?' (kostet 1 Minute)':' (kostet 3 Minuten)'):''}</button>`:''),'hint');
+ const b=$('#hb');if(b)b.onclick=()=>{S.pen+=u<2?60:180;S.h[l]++;save();clock();if(cur==='hint')hint()}}
+$('#bHint').onclick=hint;
+
+/* ---------- Uhr ---------- */
+const mmss=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function clock(){const c=$('#clock');if(!S.min){c.innerHTML=`Gespielte Zeit <b>${mmss(S.el)}</b>`;return}
+ const r=S.min*60-S.el-S.pen;c.className=r<300?'low':'';c.innerHTML=r>0?`Euer Zug fährt in <b>${mmss(r)}</b>`:'Euer Zug ist weg, der nächste kommt später';
+ if(r<=0&&!S.late){S.late=1;save();show('Der Zug ist abgefahren','<p>Den ersten Zug habt ihr verpasst. Raus müsst ihr trotzdem: Ihr könnt ohne Zeitdruck weiterspielen und den nächsten nehmen.</p><button class="btn" id="nx">Weiterspielen</button>','late');$('#nx').onclick=()=>dlg.close()}}
+setInterval(()=>{const n=Date.now();if(running){S.el+=Math.min(2,(n-last)/1000);if(Math.floor(S.el)%5===0)save();clock()}last=n},500);
+
+/* ---------- Ablauf ---------- */
+const view=id=>['start','game','end'].forEach(v=>$('#'+v).hidden=v!==id);
+function play(){running=true;last=Date.now();view('game');scene();clock();scrollTo(0,0)}
+function finish(){running=false;S.done=1;save();if(dlg.open)dlg.close();const tips=S.h.reduce((a,b)=>a+Math.min(b,2),0),so=S.h.filter(x=>x>2).length;
+ $('#end').innerHTML=`<div class="in"><h1>Die Tür ist offen</h1><p class="lead">${S.min&&!S.late?'Ihr erwischt den Zug noch.':S.min?'Ihr nehmt den nächsten Zug.':'Ihr seid draußen.'} Gespielte Zeit: ${mmss(S.el)} Minuten. Genutzte Tipps: ${tips}${so?`, angesehene Lösungen: ${so}`:''}.</p>
+ <h2>Was das Türschloss wissen wollte</h2><ul>${STATE.map(s=>`<li><b>${s[1]?'Wahr':'Falsch'}:</b> ${s[0]} ${s[2]}</li>`).join('')}</ul>
+ <h2>Die vier Eingriffe im Überblick</h2>${table()}<div style="margin-top:16px">${MODEL}</div>
+ <h2>Auf der Heimfahrt fragt Sina</h2><p class="lead">„Vier Vorschläge, und jeder hat einen Haken. Welcher würde mir bei der Wohnungssuche wirklich helfen, und wer müsste dafür etwas in Kauf nehmen?“</p>
+ <button class="btn ghost" id="again">Noch einmal spielen</button></div>`;view('end');scrollTo(0,0);$('#again').onclick=()=>{S=fresh();save();$('#cont').hidden=true;view('start')}}
+$('#go').onclick=()=>{S=fresh();S.min=+$('input[name=t]:checked').value;save();play();V.phone()};
+$('#cont').onclick=()=>{S=Object.assign(fresh(),load());S.done?finish():play()};
+$('#bNew').onclick=()=>{show('Neu starten?','<p>Euer bisheriger Spielstand geht dabei verloren.</p><div class="acts"><button class="btn" id="y">Neu starten</button><button class="btn ghost" id="n">Weiterspielen</button></div>');$('#y').onclick=()=>{dlg.close();running=false;S=fresh();save();$('#cont').hidden=true;view('start')};$('#n').onclick=()=>dlg.close()};
+dlg.addEventListener('click',e=>{const b=e.target.closest('.q');if(!b)return;const h=document.getElementById(b.dataset.h);h.hidden=!h.hidden;b.setAttribute('aria-expanded',String(!h.hidden));if(b.id==='dq'&&!h.hidden)$('.db').scrollTop=0});
+$('#dx').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const act=e=>{const o=e.target.closest('[data-o]');if(o){e.preventDefault();V[o.dataset.o]()}};
+$('#game').addEventListener('click',act);$('#scene').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')act(e)});
+const old=load();if(old&&(old.lv||old.el>5)&&!old.done)$('#cont').hidden=false;
+})();
+</script>
+</body>
+</html>
